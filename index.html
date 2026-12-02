@@ -16,33 +16,27 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.5;min-height:100vh}
-
 header{background:var(--surface);border-bottom:0.5px solid var(--border);padding:14px 32px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:100}
 header .logo{width:32px;height:32px;background:var(--blue);border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:16px;font-weight:700}
 header h1{font-size:16px;font-weight:600}
 header .sub{font-size:12px;color:var(--text3);margin-left:4px}
-.header-actions{margin-left:auto;display:flex;gap:8px}
-
-.container{max-width:1160px;margin:0 auto;padding:24px;display:flex;flex-direction:column;gap:16px}
-
+.header-actions{margin-left:auto;display:flex;gap:8px;align-items:center}
+.container{max-width:1200px;margin:0 auto;padding:24px;display:flex;flex-direction:column;gap:16px}
 .section{background:var(--surface);border:0.5px solid var(--border);border-radius:var(--radius);padding:20px 24px}
 .section-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--text3);margin-bottom:16px}
-
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
 .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 .grid5{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
-.grid3r{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-
+.grid6{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
 .field{display:flex;flex-direction:column;gap:5px}
 .field label{font-size:11px;color:var(--text2);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
-
-input[type=number],input[type=text],select{
+input[type=number],input[type=text],input[type=month],select{
   padding:8px 10px;border:0.5px solid var(--border2);border-radius:var(--radius-sm);
   background:var(--surface2);color:var(--text);font-size:13px;font-family:inherit;
-  outline:none;transition:border-color .15s;width:100%
+  outline:none;transition:border-color .15s;width:100%;color-scheme:dark;
 }
 input:focus,select:focus{border-color:var(--blue)}
-
 button{
   padding:8px 16px;border:0.5px solid var(--border2);border-radius:var(--radius-sm);
   background:transparent;color:var(--text);font-size:13px;font-family:inherit;
@@ -57,78 +51,63 @@ button:active{transform:scale(.98)}
 .btn-sm{padding:4px 9px;font-size:11px}
 .btn-ghost{color:var(--text2);font-size:12px;padding:5px 12px}
 .btn-ghost:hover{color:var(--text)}
-
 .metric{background:var(--surface2);border-radius:var(--radius-sm);padding:14px 16px;text-align:center}
 .metric .lbl{font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--text3);margin-bottom:6px}
 .metric .val{font-size:16px;font-weight:700}
-.metric .val.red{color:var(--red)}
-.metric .val.blue{color:var(--blue)}
-.metric .val.green{color:var(--green)}
-.metric .val.amber{color:var(--amber)}
-
+.metric .val.red{color:var(--red)}.metric .val.blue{color:var(--blue)}.metric .val.green{color:var(--green)}.metric .val.amber{color:var(--amber)}
 .seg-ctrl{display:flex;border:0.5px solid var(--border2);border-radius:var(--radius-sm);overflow:hidden;width:fit-content}
 .seg-btn{padding:6px 16px;font-size:12px;border:none;background:transparent;color:var(--text2);cursor:pointer;font-weight:500;border-radius:0;transition:background .1s,color .1s}
 .seg-btn.active{background:var(--surface2);color:var(--text)}
 .seg-btn:hover:not(.active){background:var(--bg)}
-
 .amort-box{background:var(--surface2);border:0.5px solid var(--border);border-radius:var(--radius-sm);padding:16px}
-
 .amort-list{display:flex;flex-direction:column;gap:6px;margin-top:12px;max-height:200px;overflow-y:auto}
 .amort-item{display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--surface3);border:0.5px solid var(--border);border-radius:var(--radius-sm);font-size:12px}
-.ai-num{min-width:32px;text-align:center;font-weight:700;color:var(--blue);font-size:11px;background:var(--blue-bg);padding:2px 4px;border-radius:4px}
+.ai-num{min-width:70px;text-align:center;font-weight:700;color:var(--blue);font-size:11px;background:var(--blue-bg);padding:2px 5px;border-radius:4px}
 .ai-label{flex:1;color:var(--text2)}
 .ai-val{font-weight:700;color:var(--green)}
 .ai-modo{font-size:10px;padding:2px 7px;border-radius:4px;font-weight:600;background:var(--blue-bg);color:var(--blue-text)}
 .ai-modo.valor{background:rgba(106,175,54,.12);color:#6AAF36}
 .amort-empty{text-align:center;color:var(--text3);font-size:12px;padding:14px}
-
-.tbl-wrap{overflow:auto;max-height:380px;border:0.5px solid var(--border);border-radius:var(--radius-sm)}
+.tbl-wrap{overflow:auto;max-height:400px;border:0.5px solid var(--border);border-radius:var(--radius-sm)}
 table{width:100%;border-collapse:collapse;font-size:12px}
 thead th{position:sticky;top:0;background:var(--surface2);padding:9px 12px;text-align:right;font-weight:700;color:var(--text3);font-size:10px;text-transform:uppercase;letter-spacing:.05em;border-bottom:0.5px solid var(--border);white-space:nowrap}
 thead th:first-child{text-align:center}
 tbody td{padding:6px 12px;text-align:right;border-bottom:0.5px solid var(--border);color:var(--text);white-space:nowrap}
 tbody td:first-child{text-align:center;color:var(--text3)}
+tbody td.td-left{text-align:left;color:var(--text2)}
 tbody tr:hover{background:var(--surface2)}
 tbody tr.amort-row{background:#0d2035}
 tbody tr.amort-row td{color:#85B7EB}
 tbody tr:last-child td{border-bottom:none}
-
 .badge{display:inline-block;font-size:9px;padding:2px 5px;border-radius:3px;background:var(--blue-bg);color:var(--blue-text);margin-left:4px;font-weight:700;vertical-align:middle}
-
 .info-result{font-size:12px;color:var(--text2);margin-top:12px;padding:10px 14px;background:var(--blue-bg);border-radius:var(--radius-sm);display:none;border-left:3px solid var(--blue)}
-
-.legend-row{display:flex;gap:18px;margin-top:10px;font-size:12px;color:var(--text3)}
+.legend-row{display:flex;gap:18px;margin-top:10px;font-size:12px;color:var(--text3);flex-wrap:wrap}
 .legend-row span{display:flex;align-items:center;gap:5px}
 .ldot{width:14px;height:3px;border-radius:2px;display:inline-block}
-
 .row-flex{display:flex;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap}
-.header-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.header-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px}
 .header-row .section-title{margin:0}
-
 .warn{font-size:10px;padding:2px 8px;border-radius:4px;background:rgba(212,137,42,.15);color:var(--amber);font-weight:600}
-
-/* Modal */
+.tr-linha{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:end;margin-bottom:6px}
+.tr-lista{display:flex;flex-direction:column;gap:4px;margin-top:8px;max-height:160px;overflow-y:auto}
+.tr-item{display:flex;align-items:center;gap:8px;padding:5px 10px;background:var(--surface3);border-radius:var(--radius-sm);font-size:12px}
 .modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:200;overflow-y:auto;padding:24px}
 .modal-overlay.open{display:flex;align-items:flex-start;justify-content:center}
-.modal{background:var(--surface);border:0.5px solid var(--border);border-radius:var(--radius);width:100%;max-width:940px;padding:28px;position:relative}
+.modal{background:var(--surface);border:0.5px solid var(--border);border-radius:var(--radius);width:100%;max-width:980px;padding:28px;position:relative}
 .modal-close{position:absolute;top:14px;right:16px;background:none;border:none;color:var(--text3);font-size:20px;cursor:pointer;line-height:1;padding:4px}
 .modal-close:hover{color:var(--text)}
 .modal h2{font-size:17px;font-weight:700;margin-bottom:4px}
 .modal-sub{font-size:12px;color:var(--text3);margin-bottom:18px}
-
 .rtabs{display:flex;gap:6px;margin-bottom:18px;flex-wrap:wrap}
 .rtab{padding:5px 14px;font-size:12px;border:0.5px solid var(--border2);border-radius:var(--radius-sm);background:transparent;color:var(--text2);cursor:pointer;transition:all .12s}
 .rtab.active{background:var(--blue);color:#fff;border-color:var(--blue)}
 .rtab:hover:not(.active){border-color:var(--blue);color:var(--text)}
-.rpanel{display:none}
-.rpanel.active{display:block}
-
+.rpanel{display:none}.rpanel.active{display:block}
 .rcards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
 .rcard{background:var(--surface2);border-radius:var(--radius-sm);padding:12px 16px}
 .rcard .rl{font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--text3);margin-bottom:4px}
 .rcard .rv{font-size:15px;font-weight:700}
 .rv.red{color:var(--red)}.rv.green{color:var(--green)}.rv.blue{color:var(--blue)}.rv.amber{color:var(--amber)}
-
 .rsec{margin-bottom:18px}
 .rsec h4{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--text3);margin-bottom:10px;padding-bottom:6px;border-bottom:0.5px solid var(--border)}
 .rtbl-wrap{overflow-x:auto;border:0.5px solid var(--border);border-radius:var(--radius-sm)}
@@ -141,40 +120,32 @@ tbody tr:last-child td{border-bottom:none}
 .rtbl tr:last-child td{border-bottom:none}
 .rtbl tr.hi td{color:var(--blue-text);background:var(--blue-bg)}
 .rtbl tr.total td{font-weight:700;border-top:0.5px solid var(--border2)}
-
-.chart-wrap{position:relative;width:100%;height:240px}
-.chart-sm{position:relative;width:100%;height:190px}
-
-.modal-footer{display:flex;gap:10px;justify-content:flex-end;margin-top:20px;padding-top:16px;border-top:0.5px solid var(--border)}
-
+.chart-wrap{position:relative;width:100%;height:260px}
+.chart-sm{position:relative;width:100%;height:200px}
+.modal-footer{display:flex;gap:10px;justify-content:flex-end;margin-top:20px;padding-top:16px;border-top:0.5px solid var(--border);flex-wrap:wrap}
+.filter-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.filter-btn{padding:3px 10px;font-size:11px;border:0.5px solid var(--border2);border-radius:4px;background:transparent;color:var(--text3);cursor:pointer;transition:all .12s}
+.filter-btn.active{background:var(--blue-bg);color:var(--blue-text);border-color:var(--blue)}
+.filter-btn:hover:not(.active){border-color:var(--blue);color:var(--text)}
+#indicador-salvo{font-size:11px;color:var(--green);opacity:0;transition:opacity .4s;display:flex;align-items:center;gap:4px;pointer-events:none}
+#indicador-salvo svg{width:13px;height:13px}
+#banner-restaurado{display:none;align-items:center;gap:12px;background:var(--blue-bg);border:0.5px solid var(--blue);border-radius:var(--radius-sm);padding:10px 16px;font-size:12px;color:var(--blue-text);transition:opacity .4s}
+#banner-restaurado strong{color:var(--blue)}
+#banner-restaurado .br-close{margin-left:auto;cursor:pointer;color:var(--text3);background:none;border:none;font-size:15px;padding:0}
+.cet-box{background:rgba(106,175,54,.08);border:0.5px solid rgba(106,175,54,.25);border-radius:var(--radius-sm);padding:12px 16px;margin-top:12px;display:none}
+.cet-label{font-size:10px;text-transform:uppercase;letter-spacing:.07em;color:#6AAF36;font-weight:700;margin-bottom:8px}
+.cet-grid{display:flex;gap:24px;flex-wrap:wrap}
+.cet-item .ci-l{font-size:10px;color:var(--text3);margin-bottom:2px}
+.cet-item .ci-v{font-size:16px;font-weight:700;color:#6AAF36}
+.comp-cenario{background:var(--surface2);border:0.5px solid var(--border);border-radius:var(--radius-sm);padding:16px;margin-bottom:12px}
+.comp-cenario h5{font-size:12px;font-weight:700;color:var(--blue-text);margin-bottom:10px}
 @media(max-width:700px){
-  .grid3,.grid4,.grid5{grid-template-columns:1fr 1fr}
+  .grid3,.grid4,.grid5,.grid6{grid-template-columns:1fr 1fr}
   .container{padding:12px}
   header{padding:12px 16px}
   .header-actions{display:none}
   .rcards{grid-template-columns:1fr 1fr}
 }
-
-/* Indicador de estado salvo */
-#indicador-salvo {
-  font-size:11px; color:var(--green); opacity:0;
-  transition:opacity .4s; display:flex; align-items:center; gap:4px;
-  pointer-events:none;
-}
-#indicador-salvo svg { width:13px; height:13px; }
-
-/* Banner de sessão restaurada */
-#banner-restaurado {
-  display:none; align-items:center; gap:12px;
-  background:var(--blue-bg); border:0.5px solid var(--blue);
-  border-radius:var(--radius-sm); padding:10px 16px;
-  font-size:12px; color:var(--blue-text);
-  transition:opacity .4s;
-}
-#banner-restaurado strong { color:var(--blue); }
-#banner-restaurado .br-close { margin-left:auto; cursor:pointer; color:var(--text3); background:none; border:none; font-size:15px; padding:0; }
-#banner-restaurado .br-close:hover { color:var(--text); background:none; border:none; }
-
 @media print{
   body{background:#fff!important;color:#000!important}
   header,.no-print{display:none!important}
@@ -182,10 +153,6 @@ tbody tr:last-child td{border-bottom:none}
   .modal{border:none!important;padding:0!important;max-width:100%!important;background:#fff!important}
   .modal-close,.modal-footer,.rtabs{display:none!important}
   .rpanel{display:block!important}
-  .rcard{background:#f5f5f5!important;border:1px solid #ddd!important}
-  .rtbl th{background:#eee!important;color:#333!important}
-  .rv.red{color:#900!important}.rv.green{color:#360!important}.rv.blue{color:#036!important}
-  .rtbl tr.hi td{background:#e8f0fa!important;color:#036!important}
 }
 </style>
 </head>
@@ -195,53 +162,69 @@ tbody tr:last-child td{border-bottom:none}
   <div class="logo">R$</div>
   <h1>Simulador de Empréstimo</h1>
   <span class="sub">Price &amp; SAC · TR</span>
-  <div class="header-actions no-print" style="display:flex;align-items:center;gap:12px">
+  <div class="header-actions no-print">
     <span id="indicador-salvo">
-      <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 8.5l3.5 3.5 6.5-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.5 3.5 6.5-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
       Salvo
     </span>
-    <button class="btn-ghost" onclick="novoCenario()" title="Limpar e iniciar novo cenário">&#43; Novo cenário</button>
-    <button class="btn-ghost" onclick="abrirRelatorio('resumo')">&#128196; Relatório de Gestão</button>
+    <button class="btn-ghost" onclick="exportarCSV()">&#128190; Exportar CSV</button>
+    <button class="btn-ghost" onclick="novoCenario()">&#43; Novo cenário</button>
+    <button class="btn-ghost" onclick="abrirRelatorio('resumo')">&#128196; Relatório</button>
   </div>
 </header>
 
 <div class="container">
 
-  <!-- Banner de sessão restaurada -->
   <div id="banner-restaurado">
     <span>&#128190;</span>
-    <span><strong>Sessão restaurada.</strong> Seus parâmetros e amortizações foram recuperados automaticamente.</span>
+    <span><strong>Sessão restaurada.</strong> Parâmetros e amortizações recuperados automaticamente.</span>
     <button class="br-close" onclick="this.parentElement.style.display='none'">&#x2715;</button>
   </div>
 
   <!-- PARÂMETROS -->
   <div class="section">
     <div class="section-title">Parâmetros do empréstimo</div>
-    <div class="grid3" style="margin-bottom:14px">
+    <div class="grid4" style="margin-bottom:14px">
       <div class="field"><label>Valor do empréstimo (R$)</label><input type="number" id="principal" value="300000" min="1000" step="1000"></div>
-      <div class="field"><label>Prazo (meses) — máx. 500</label><input type="number" id="prazo" value="360" min="1" max="500" step="1"></div>
+      <div class="field"><label>Prazo (meses) — máx. 500</label><input type="number" id="prazo" value="360" min="1" max="500"></div>
       <div class="field"><label>Taxa de juros mensal (%)</label><input type="number" id="taxa" value="0.80" min="0.01" max="15" step="0.01"></div>
+      <div class="field"><label>Data de início do contrato</label><input type="month" id="dataInicio" value=""></div>
     </div>
-    <div class="grid3">
-      <div class="field">
-        <label>Sistema de amortização</label>
+    <div class="grid4">
+      <div class="field"><label>Sistema de amortização</label>
         <select id="sistema">
           <option value="price">Price — parcela fixa</option>
           <option value="sac">SAC — amortização fixa</option>
         </select>
       </div>
-      <div class="field"><label>TR mensal estimada (%)</label><input type="number" id="tr" value="0.10" min="0" max="5" step="0.01"></div>
+      <div class="field"><label>TR mensal base (%)</label><input type="number" id="tr" value="0.10" min="0" max="5" step="0.01"></div>
+      <div class="field"><label>Intervalo mín. entre amortizações (meses)</label><input type="number" id="intervaloMin" value="24" min="1" max="120"></div>
       <div class="field" style="justify-content:flex-end">
         <button class="btn-primary" onclick="calcular()" style="width:100%;height:36px">&#9654; Calcular</button>
       </div>
     </div>
   </div>
 
-  <!-- AMORTIZAÇÕES MÚLTIPLAS -->
+  <!-- TR VARIÁVEL -->
+  <div class="section">
+    <div class="header-row">
+      <div class="section-title">TR variável por período (opcional)</div>
+      <span style="font-size:11px;color:var(--text3)">Deixe vazio para usar a TR base em todos os meses</span>
+    </div>
+    <div class="tr-linha">
+      <div class="field"><label>A partir da parcela nº</label><input type="number" id="tr-parc" placeholder="ex: 61" min="1"></div>
+      <div class="field"><label>Nova TR mensal (%)</label><input type="number" id="tr-taxa" step="0.01" placeholder="ex: 0.05"></div>
+      <button onclick="adicionarTR()" style="height:36px">+ Adicionar período</button>
+    </div>
+    <div class="tr-lista" id="tr-lista"></div>
+    <div style="font-size:11px;color:var(--text3);margin-top:8px">Ex: TR base 0,10% até parcela 60 → adicione "a partir da 61: TR 0,05%"</div>
+  </div>
+
+  <!-- AMORTIZAÇÕES -->
   <div class="section">
     <div class="header-row">
       <div class="section-title">Amortizações extraordinárias</div>
-      <span class="warn" id="aviso-intervalo" style="display:none">⚠ Intervalo mínimo de 24 meses entre amortizações</span>
+      <span class="warn" id="aviso-intervalo" style="display:none">⚠ Intervalo mínimo não respeitado</span>
     </div>
     <div class="amort-box">
       <div class="row-flex">
@@ -252,17 +235,30 @@ tbody tr:last-child td{border-bottom:none}
         </div>
       </div>
       <div class="grid4" style="margin-bottom:4px">
-        <div class="field"><label>Na parcela nº</label><input type="number" id="amort-parcela" value="60" min="1" step="1"></div>
+        <div class="field"><label>Parcela nº — ou MM/AAAA</label><input type="text" id="amort-parcela" value="60" placeholder="60 ou 03/2028"></div>
         <div class="field"><label>Valor (R$)</label><input type="number" id="amort-valor" value="50000" min="1" step="1000"></div>
         <div class="field" style="justify-content:flex-end"><button onclick="adicionarAmort()" style="height:36px;width:100%">+ Adicionar</button></div>
         <div class="field" style="justify-content:flex-end"><button onclick="limparAmorts()" class="btn-danger" style="height:36px;width:100%">✕ Limpar tudo</button></div>
       </div>
-      <div style="font-size:10px;text-transform:uppercase;letter-spacing:.07em;color:var(--text3);margin:12px 0 6px">Agenda de amortizações</div>
+      <div style="font-size:10px;color:var(--text3);margin-bottom:8px">
+        Digite o número da parcela <strong>ou</strong> o mês/ano (ex: <code style="background:var(--surface3);padding:1px 4px;border-radius:3px">03/2028</code> — requer data de início preenchida).
+      </div>
+      <div style="font-size:10px;text-transform:uppercase;letter-spacing:.07em;color:var(--text3);margin:12px 0 6px">Agenda</div>
       <div class="amort-list" id="amort-list">
-        <div class="amort-empty" id="amort-empty">Nenhuma amortização adicionada. Intervalo mínimo: 24 meses.</div>
+        <div class="amort-empty" id="amort-empty">Nenhuma amortização adicionada.</div>
       </div>
     </div>
     <div id="amort-resultado" class="info-result"></div>
+  </div>
+
+  <!-- CONSULTA DE SALDO -->
+  <div class="section">
+    <div class="section-title">Consulta de saldo devedor</div>
+    <div style="display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap">
+      <div class="field" style="flex:1;min-width:160px"><label>Parcela nº — ou MM/AAAA</label><input type="text" id="consulta-parcela" placeholder="ex: 180 ou 06/2033"></div>
+      <button onclick="consultarSaldo()" style="height:36px;white-space:nowrap">🔍 Consultar saldo</button>
+    </div>
+    <div id="consulta-resultado" style="display:none;margin-top:10px;font-size:13px;padding:10px 14px;background:var(--surface2);border-radius:var(--radius-sm);border-left:3px solid var(--blue)"></div>
   </div>
 
   <!-- MÉTRICAS -->
@@ -271,12 +267,17 @@ tbody tr:last-child td{border-bottom:none}
       <div class="section-title">Resumo do financiamento</div>
       <button class="btn-ghost no-print" onclick="abrirRelatorio('resumo')" style="font-size:11px;padding:5px 12px">&#128202; Relatório completo</button>
     </div>
-    <div class="grid5">
+    <div class="grid6">
       <div class="metric"><div class="lbl">1ª parcela</div><div class="val blue" id="m-parcela1">—</div></div>
       <div class="metric"><div class="lbl">Prazo efetivo</div><div class="val" id="m-prazo">—</div></div>
       <div class="metric"><div class="lbl">Total pago</div><div class="val red" id="m-total">—</div></div>
       <div class="metric"><div class="lbl">Total juros</div><div class="val red" id="m-juros">—</div></div>
       <div class="metric"><div class="lbl">Total TR</div><div class="val amber" id="m-tr">—</div></div>
+      <div class="metric"><div class="lbl">CEA (a.a.)</div><div class="val green" id="m-cea">—</div></div>
+    </div>
+    <div class="cet-box" id="cet-box">
+      <div class="cet-label">📊 Custo Efetivo Anual — CEA / CET</div>
+      <div class="cet-grid" id="cet-grid"></div>
     </div>
   </div>
 
@@ -286,11 +287,12 @@ tbody tr:last-child td{border-bottom:none}
       <div class="section-title">Evolução do saldo</div>
       <span style="font-size:12px;color:var(--text3)" id="prazo-info"></span>
     </div>
-    <div class="chart-wrap"><canvas id="grafico" role="img" aria-label="Evolução do saldo devedor"></canvas></div>
+    <div class="chart-wrap"><canvas id="grafico" role="img"></canvas></div>
     <div class="legend-row">
       <span><span class="ldot" style="background:#4A90D9"></span>Saldo devedor</span>
       <span><span class="ldot" style="background:transparent;border-top:2px dashed #E06060;height:0;margin-top:1px"></span>Juros</span>
       <span><span class="ldot" style="background:transparent;border-top:2px dashed #6AAF36;height:0;margin-top:1px"></span>Amortização</span>
+      <span><span class="ldot" style="background:#D4892A"></span>Amort. extra ▼</span>
     </div>
   </div>
 
@@ -298,7 +300,14 @@ tbody tr:last-child td{border-bottom:none}
   <div class="section">
     <div class="header-row">
       <div class="section-title">Tabela de parcelas</div>
-      <div style="display:flex;gap:8px;align-items:center">
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <div class="filter-row">
+          <span style="font-size:11px;color:var(--text3)">Mostrar:</span>
+          <button class="filter-btn active" onclick="filtrarTabela('todas',this)">Todas</button>
+          <button class="filter-btn" onclick="filtrarTabela('amort',this)">Só extras</button>
+          <button class="filter-btn" onclick="filtrarTabela('12',this)">A cada 12 meses</button>
+          <button class="filter-btn" onclick="filtrarTabela('60',this)">A cada 60 meses</button>
+        </div>
         <span style="font-size:11px;color:var(--text3)" id="total-parcelas"></span>
         <button class="btn-ghost no-print" onclick="abrirRelatorio('anual')" style="font-size:11px;padding:5px 12px">Relatório anual</button>
       </div>
@@ -308,6 +317,7 @@ tbody tr:last-child td{border-bottom:none}
         <thead>
           <tr>
             <th style="text-align:center">Nº</th>
+            <th style="text-align:left">Competência</th>
             <th>Saldo anterior</th>
             <th>TR (R$)</th>
             <th>Juros</th>
@@ -324,7 +334,7 @@ tbody tr:last-child td{border-bottom:none}
 
 </div>
 
-<!-- MODAL DE RELATÓRIO -->
+<!-- MODAL -->
 <div class="modal-overlay" id="modal-overlay" onclick="fecharModalFora(event)">
   <div class="modal">
     <button class="modal-close no-print" onclick="fecharRelatorio()">&#x2715;</button>
@@ -336,54 +346,64 @@ tbody tr:last-child td{border-bottom:none}
       <button class="rtab" onclick="trocarAba('anual')">Evolução anual</button>
       <button class="rtab" onclick="trocarAba('amortizacoes')">Amortizações</button>
       <button class="rtab" onclick="trocarAba('comparativo')">Comparativo</button>
+      <button class="rtab" onclick="trocarAba('cenarios')">Cenários A vs B</button>
     </div>
 
-    <!-- Resumo executivo -->
     <div class="rpanel" id="panel-resumo">
       <div class="rcards" id="rg-cards"></div>
-      <div class="rsec">
-        <h4>Composição do custo total</h4>
-        <div class="chart-sm"><canvas id="grafico-pizza" role="img" aria-label="Composição do custo"></canvas></div>
-      </div>
-      <div class="rsec">
-        <h4>Indicadores financeiros</h4>
-        <div class="rtbl-wrap"><table class="rtbl" id="tbl-indicadores"></table></div>
-      </div>
+      <div class="rsec"><h4>Composição do custo total</h4><div class="chart-sm"><canvas id="grafico-pizza"></canvas></div></div>
+      <div class="rsec"><h4>Indicadores — CEA / CET</h4><div class="rtbl-wrap"><table class="rtbl" id="tbl-indicadores"></table></div></div>
     </div>
 
-    <!-- Evolução anual -->
     <div class="rpanel" id="panel-anual">
-      <div class="rsec">
-        <h4>Resumo por ano</h4>
-        <div class="rtbl-wrap scroll"><table class="rtbl" id="tbl-anual"></table></div>
-      </div>
+      <div class="rsec"><h4>Resumo por ano</h4><div class="rtbl-wrap scroll"><table class="rtbl" id="tbl-anual"></table></div></div>
     </div>
 
-    <!-- Amortizações -->
     <div class="rpanel" id="panel-amortizacoes">
-      <div class="rsec">
-        <h4>Agenda e impacto de cada amortização</h4>
-        <div class="rtbl-wrap"><table class="rtbl" id="tbl-amortizacoes"></table></div>
-      </div>
-      <div class="rsec">
-        <h4>Saldo devedor — com vs. sem amortizações</h4>
-        <div class="chart-sm"><canvas id="grafico-comp" role="img" aria-label="Saldo com e sem amortizações"></canvas></div>
-      </div>
+      <div class="rsec"><h4>Agenda e impacto de cada amortização</h4><div class="rtbl-wrap"><table class="rtbl" id="tbl-amortizacoes"></table></div></div>
+      <div class="rsec"><h4>Saldo devedor — com vs. sem amortizações</h4><div class="chart-sm"><canvas id="grafico-comp"></canvas></div></div>
     </div>
 
-    <!-- Comparativo -->
     <div class="rpanel" id="panel-comparativo">
+      <div class="rsec"><h4>Cenários: com e sem amortizações</h4><div class="rcards" id="rg-comp"></div></div>
+      <div class="rsec"><h4>Saldo por ano — comparativo</h4><div class="rtbl-wrap scroll"><table class="rtbl" id="tbl-comp"></table></div></div>
+    </div>
+
+    <div class="rpanel" id="panel-cenarios">
       <div class="rsec">
-        <h4>Cenários: com e sem amortizações extraordinárias</h4>
-        <div class="rcards" id="rg-comp"></div>
-      </div>
-      <div class="rsec">
-        <h4>Saldo devedor por ano — comparativo</h4>
-        <div class="rtbl-wrap scroll"><table class="rtbl" id="tbl-comp"></table></div>
+        <h4>Compare dois perfis de amortização extraordinária</h4>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px">
+          <div class="comp-cenario">
+            <h5>🔵 Cenário A — atual</h5>
+            <div id="cen-a-info" style="font-size:12px;color:var(--text2)">Configuração atual do simulador</div>
+          </div>
+          <div class="comp-cenario" style="border-color:rgba(106,175,54,.3)">
+            <h5 style="color:#6AAF36">🟢 Cenário B — alternativo</h5>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <div class="grid2">
+                <div class="field"><label>Amort. extra (R$)</label><input type="number" id="cen-b-valor" value="30000" min="0" step="1000"></div>
+                <div class="field"><label>A partir da parcela</label><input type="number" id="cen-b-parcela" value="24" min="1"></div>
+              </div>
+              <div class="grid2">
+                <div class="field"><label>Repetir a cada N meses (0 = não)</label><input type="number" id="cen-b-freq" value="0" min="0"></div>
+                <div class="field"><label>Modo</label>
+                  <select id="cen-b-modo"><option value="prazo">Reduzir prazo</option><option value="valor">Reduzir parcela</option></select>
+                </div>
+              </div>
+              <button onclick="calcularCenarioB()" style="height:32px">▶ Calcular Cenário B</button>
+            </div>
+          </div>
+        </div>
+        <div id="cen-resultado" style="display:none">
+          <div class="rcards" id="rg-cenarios"></div>
+          <div class="rsec"><h4>Comparativo detalhado por ano</h4><div class="rtbl-wrap scroll"><table class="rtbl" id="tbl-cenarios"></table></div></div>
+          <div class="rsec" style="margin-top:12px"><h4>Evolução do saldo — A vs B</h4><div class="chart-sm"><canvas id="grafico-cenarios"></canvas></div></div>
+        </div>
       </div>
     </div>
 
     <div class="modal-footer no-print">
+      <button onclick="exportarCSV()">&#128190; Exportar CSV</button>
       <button onclick="window.print()">&#128438; Imprimir / PDF</button>
       <button onclick="fecharRelatorio()">Fechar</button>
     </div>
@@ -391,610 +411,742 @@ tbody tr:last-child td{border-bottom:none}
 </div>
 
 <script>
-// ── Estado global ─────────────────────────────
-let graficoInst = null;
-let graficoPizza = null;
-let graficoComp  = null;
-let modoAmort    = 'prazo';
-let dadosBase    = null;
-let listaAmorts  = [];
-let ultimaTabela = [];
+var graficoInst=null, graficoPizza=null, graficoComp=null, graficoCenarios=null;
+var modoAmort='prazo', dadosBase=null, listaAmorts=[], listaTR=[], ultimaTabela=[];
+var filtroAtivo='todas';
 
-// ── Persistência localStorage ─────────────────
-const STORAGE_KEY = 'simulador_emprestimo_v2';
-
-function salvarEstado() {
-  try {
-    const estado = {
-      params: {
-        principal: document.getElementById('principal').value,
-        prazo:     document.getElementById('prazo').value,
-        taxa:      document.getElementById('taxa').value,
-        tr:        document.getElementById('tr').value,
-        sistema:   document.getElementById('sistema').value
+// ── Persistência ──────────────────────────────────────────────────────────
+var STORAGE_KEY='simulador_emprestimo_v3';
+function salvarEstado(){
+  try{
+    localStorage.setItem(STORAGE_KEY,JSON.stringify({
+      params:{
+        principal:document.getElementById('principal').value,
+        prazo:document.getElementById('prazo').value,
+        taxa:document.getElementById('taxa').value,
+        tr:document.getElementById('tr').value,
+        sistema:document.getElementById('sistema').value,
+        dataInicio:document.getElementById('dataInicio').value,
+        intervaloMin:document.getElementById('intervaloMin').value
       },
-      modoAmort,
-      listaAmorts
-    };
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(estado));
+      modoAmort,listaAmorts,listaTR
+    }));
     mostrarIndicadorSalvo();
-  } catch(e) { /* localStorage indisponível */ }
+  }catch(e){}
 }
-
-function carregarEstado() {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+function carregarEstado(){
+  try{
+    var raw=localStorage.getItem(STORAGE_KEY);
     if(!raw) return false;
-    const estado = JSON.parse(raw);
-
-    // Restaurar campos
-    const p = estado.params || {};
-    if(p.principal) document.getElementById('principal').value = p.principal;
-    if(p.prazo)     document.getElementById('prazo').value     = p.prazo;
-    if(p.taxa)      document.getElementById('taxa').value      = p.taxa;
-    if(p.tr)        document.getElementById('tr').value        = p.tr;
-    if(p.sistema)   document.getElementById('sistema').value   = p.sistema;
-
-    // Restaurar modo
+    var estado=JSON.parse(raw);
+    var p=estado.params||{};
+    if(p.principal)    document.getElementById('principal').value=p.principal;
+    if(p.prazo)        document.getElementById('prazo').value=p.prazo;
+    if(p.taxa)         document.getElementById('taxa').value=p.taxa;
+    if(p.tr)           document.getElementById('tr').value=p.tr;
+    if(p.sistema)      document.getElementById('sistema').value=p.sistema;
+    if(p.dataInicio)   document.getElementById('dataInicio').value=p.dataInicio;
+    if(p.intervaloMin) document.getElementById('intervaloMin').value=p.intervaloMin;
     if(estado.modoAmort) setModo(estado.modoAmort);
-
-    // Restaurar lista de amortizações
-    if(Array.isArray(estado.listaAmorts) && estado.listaAmorts.length > 0) {
-      listaAmorts = estado.listaAmorts;
-    }
-
+    if(Array.isArray(estado.listaAmorts)) listaAmorts=estado.listaAmorts;
+    if(Array.isArray(estado.listaTR))     listaTR=estado.listaTR;
     return true;
-  } catch(e) { return false; }
+  }catch(e){return false;}
 }
-
-function limparEstadoSalvo() {
-  try { localStorage.removeItem(STORAGE_KEY); } catch(e) {}
-}
-
-function mostrarIndicadorSalvo() {
-  const el = document.getElementById('indicador-salvo');
+function limparEstadoSalvo(){try{localStorage.removeItem(STORAGE_KEY);}catch(e){}}
+function mostrarIndicadorSalvo(){
+  var el=document.getElementById('indicador-salvo');
   if(!el) return;
-  el.style.opacity = '1';
-  clearTimeout(el._timer);
-  el._timer = setTimeout(() => { el.style.opacity = '0'; }, 2000);
+  el.style.opacity='1';
+  clearTimeout(el._t);
+  el._t=setTimeout(function(){el.style.opacity='0';},2000);
 }
 
-// ── Formatação ────────────────────────────────
-const fmt  = v => 'R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
-const fmtN = v => v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
-const fmtK = v => {
-  const a = Math.abs(v);
+// ── Formatação ────────────────────────────────────────────────────────────
+var MESES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+function fmt(v){return 'R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmtN(v){return v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmtK(v){
+  var a=Math.abs(v);
   if(a>=1e6) return 'R$ '+(v/1e6).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+'M';
   if(a>=1e3) return 'R$ '+(v/1e3).toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1})+'k';
   return fmt(v);
-};
+}
+function labelParcela(n,dataInicioStr){
+  if(!dataInicioStr) return String(n);
+  try{
+    var parts=dataInicioStr.split('-');
+    var ano=parseInt(parts[0]),mes=parseInt(parts[1]);
+    var d=new Date(ano,mes-1+n-1);
+    return MESES[d.getMonth()]+'/'+d.getFullYear();
+  }catch(e){return String(n);}
+}
+function dataParaParcela(textoData,dataInicioStr){
+  if(!dataInicioStr) return null;
+  var m=textoData.match(/^(\d{1,2})\/(\d{4})$/);
+  if(!m) return null;
+  var mes=parseInt(m[1]),ano=parseInt(m[2]);
+  var parts=dataInicioStr.split('-');
+  var anoI=parseInt(parts[0]),mesI=parseInt(parts[1]);
+  var diff=(ano-anoI)*12+(mes-mesI)+1;
+  return diff>=1?diff:null;
+}
+function resolverParcela(texto){
+  var t=texto.trim();
+  if(/^\d+$/.test(t)) return parseInt(t);
+  var dataInicio=document.getElementById('dataInicio').value;
+  if(!dataInicio){alert('Preencha a "Data de início do contrato" para usar datas (ex: 03/2028).');return null;}
+  var p=dataParaParcela(t,dataInicio);
+  if(!p){alert('Formato inválido. Use número da parcela ou MM/AAAA (ex: 03/2028).');return null;}
+  return p;
+}
 
-// ── Helpers de cálculo ────────────────────────
-function calcPMT(saldo, taxa, prazo) {
-  if(taxa===0) return saldo/prazo;
+// ── TR variável ───────────────────────────────────────────────────────────
+function adicionarTR(){
+  var parc=parseInt(document.getElementById('tr-parc').value);
+  var taxa=parseFloat(document.getElementById('tr-taxa').value);
+  if(!parc||isNaN(taxa)){alert('Informe parcela e TR válidos.');return;}
+  listaTR=listaTR.filter(function(t){return t.parcela!==parc;});
+  listaTR.push({parcela:parc,tr:taxa/100});
+  listaTR.sort(function(a,b){return a.parcela-b.parcela;});
+  renderizarTR();
+  salvarEstado();
+  document.getElementById('tr-parc').value='';
+  document.getElementById('tr-taxa').value='';
+}
+function removerTR(idx){
+  listaTR.splice(idx,1);
+  renderizarTR();
+  salvarEstado();
+}
+function renderizarTR(){
+  var c=document.getElementById('tr-lista');
+  if(listaTR.length===0){c.innerHTML='';return;}
+  c.innerHTML=listaTR.map(function(t,i){
+    return '<div class="tr-item"><span style="color:var(--blue-text);font-weight:700;min-width:90px">Parcela &ge; '+t.parcela+'&ordf;</span><span>TR = <strong>'+(t.tr*100).toFixed(4)+'%</strong> a.m.</span><button class="btn-sm btn-danger" onclick="removerTR('+i+')" style="margin-left:auto">&#x2715;</button></div>';
+  }).join('');
+}
+function getTRLocal(n,trBase,listaTRVar){
+  var tr=trBase;
+  if(!listaTRVar||!listaTRVar.length) return tr;
+  for(var i=0;i<listaTRVar.length;i++){
+    if(n>=listaTRVar[i].parcela) tr=listaTRVar[i].tr;
+  }
+  return tr;
+}
+
+// ── Helpers cálculo ────────────────────────────────────────────────────────
+function calcPMT(saldo,taxa,prazo){
+  if(taxa===0||prazo<=0) return saldo/Math.max(prazo,1);
   return saldo*(taxa*Math.pow(1+taxa,prazo))/(Math.pow(1+taxa,prazo)-1);
 }
 
-// ── Modo de amortização ───────────────────────
-function setModo(m) {
-  modoAmort = m;
-  document.getElementById('modo-prazo').classList.toggle('active', m==='prazo');
-  document.getElementById('modo-valor').classList.toggle('active', m==='valor');
+// ── Modo ───────────────────────────────────────────────────────────────────
+function setModo(m){
+  modoAmort=m;
+  document.getElementById('modo-prazo').classList.toggle('active',m==='prazo');
+  document.getElementById('modo-valor').classList.toggle('active',m==='valor');
 }
 
-function novoCenario() {
+// ── Novo cenário ────────────────────────────────────────────────────────────
+function novoCenario(){
   if(!confirm('Iniciar novo cenário? Os dados atuais serão apagados.')) return;
   limparEstadoSalvo();
-  listaAmorts=[];
-  renderizarLista();
+  listaAmorts=[];listaTR=[];
+  renderizarLista();renderizarTR();
   document.getElementById('principal').value='300000';
   document.getElementById('prazo').value='360';
   document.getElementById('taxa').value='0.80';
   document.getElementById('tr').value='0.10';
   document.getElementById('sistema').value='price';
+  document.getElementById('dataInicio').value='';
+  document.getElementById('intervaloMin').value='24';
   setModo('prazo');
-  dadosBase=null;
-  ultimaTabela=[];
+  dadosBase=null;ultimaTabela=[];
   document.getElementById('amort-resultado').style.display='none';
   document.getElementById('tabela-body').innerHTML='';
-  document.getElementById('m-parcela1').textContent='—';
-  document.getElementById('m-prazo').textContent='—';
-  document.getElementById('m-total').textContent='—';
-  document.getElementById('m-juros').textContent='—';
-  document.getElementById('m-tr').textContent='—';
+  ['m-parcela1','m-prazo','m-total','m-juros','m-tr','m-cea'].forEach(function(id){document.getElementById(id).textContent='—';});
   document.getElementById('total-parcelas').textContent='';
   document.getElementById('prazo-info').textContent='';
+  document.getElementById('cet-box').style.display='none';
+  document.getElementById('consulta-resultado').style.display='none';
   if(graficoInst){graficoInst.destroy();graficoInst=null;}
 }
 
-// ── Gerenciar lista de amortizações ──────────
-function adicionarAmort() {
-  if(!dadosBase) { alert('Calcule o empréstimo primeiro.'); return; }
-  const parcela = parseInt(document.getElementById('amort-parcela').value);
-  const valor   = parseFloat(document.getElementById('amort-valor').value);
-  if(!parcela||parcela<1||!valor||valor<=0) { alert('Informe parcela e valor válidos.'); return; }
-
-  // Intervalo mínimo 24 meses
-  const conflito = listaAmorts.find(a => Math.abs(a.parcela-parcela)<24);
-  if(conflito) {
+// ── Gerenciar amortizações ─────────────────────────────────────────────────
+function adicionarAmort(){
+  if(!dadosBase){alert('Calcule o empréstimo primeiro.');return;}
+  var textoParc=document.getElementById('amort-parcela').value;
+  var parcela=resolverParcela(textoParc);
+  if(!parcela) return;
+  var valor=parseFloat(document.getElementById('amort-valor').value);
+  if(!valor||valor<=0){alert('Informe um valor válido.');return;}
+  var intervalo=parseInt(document.getElementById('intervaloMin').value)||24;
+  var conflito=null;
+  for(var i=0;i<listaAmorts.length;i++){
+    if(Math.abs(listaAmorts[i].parcela-parcela)<intervalo){conflito=listaAmorts[i];break;}
+  }
+  if(conflito){
     document.getElementById('aviso-intervalo').style.display='inline-block';
-    alert(`Intervalo mínimo de 24 meses entre amortizações.\nConflito com a parcela ${conflito.parcela}.`);
+    alert('Intervalo mínimo de '+intervalo+' meses entre amortizações.\nConflito com a parcela '+conflito.parcela+'.');
     return;
   }
   document.getElementById('aviso-intervalo').style.display='none';
-
-  if(listaAmorts.find(a=>a.parcela===parcela)) { alert(`Já existe amortização na parcela ${parcela}.`); return; }
-
-  listaAmorts.push({parcela, valor, modo:modoAmort});
-  listaAmorts.sort((a,b)=>a.parcela-b.parcela);
+  for(var j=0;j<listaAmorts.length;j++){
+    if(listaAmorts[j].parcela===parcela){alert('Já existe amortização na parcela '+parcela+'.');return;}
+  }
+  listaAmorts.push({parcela:parcela,valor:valor,modo:modoAmort});
+  listaAmorts.sort(function(a,b){return a.parcela-b.parcela;});
   renderizarLista();
   recalcularComAmorts();
   salvarEstado();
-  // Sugerir próxima parcela
-  document.getElementById('amort-parcela').value = Number(parcela)+24;
+  var dataInicio=document.getElementById('dataInicio').value;
+  var proxParc=Number(parcela)+intervalo;
+  if(dataInicio){
+    document.getElementById('amort-parcela').value=labelParcela(proxParc,dataInicio);
+  }else{
+    document.getElementById('amort-parcela').value=proxParc;
+  }
 }
-
-function removerAmort(idx) {
+function removerAmort(idx){
   listaAmorts.splice(idx,1);
   renderizarLista();
   recalcularComAmorts();
   salvarEstado();
 }
-
-function limparAmorts() {
-  if(listaAmorts.length>0 && !confirm('Remover todas as amortizações?')) return;
+function limparAmorts(){
+  if(listaAmorts.length>0&&!confirm('Remover todas as amortizações?')) return;
   listaAmorts=[];
   document.getElementById('aviso-intervalo').style.display='none';
   renderizarLista();
   recalcularComAmorts();
   salvarEstado();
 }
-
-function renderizarLista() {
-  const container = document.getElementById('amort-list');
-  [...container.querySelectorAll('.amort-item')].forEach(e=>e.remove());
-  const empty = document.getElementById('amort-empty');
-  if(listaAmorts.length===0) { empty.style.display='block'; return; }
+function renderizarLista(){
+  var container=document.getElementById('amort-list');
+  var items=container.querySelectorAll('.amort-item');
+  for(var i=0;i<items.length;i++) items[i].remove();
+  var empty=document.getElementById('amort-empty');
+  if(listaAmorts.length===0){empty.style.display='block';return;}
   empty.style.display='none';
-  listaAmorts.forEach((a,idx)=>{
-    const div=document.createElement('div');
+  var dataInicio=dadosBase?dadosBase.dataInicio:'';
+  listaAmorts.forEach(function(a,idx){
+    var lbl=dataInicio?' — '+labelParcela(a.parcela,dataInicio):'';
+    var div=document.createElement('div');
     div.className='amort-item';
-    div.innerHTML=`
-      <span class="ai-num">${a.parcela}ª</span>
-      <span class="ai-label">Amortização extraordinária</span>
-      <span class="ai-val">${fmt(a.valor)}</span>
-      <span class="ai-modo ${a.modo}">${a.modo==='prazo'?'Reduz prazo':'Reduz parcela'}</span>
-      <button class="btn-sm btn-danger" onclick="removerAmort(${idx})">✕</button>
-    `;
+    div.innerHTML='<span class="ai-num">'+a.parcela+'ª'+lbl+'</span><span class="ai-label">Amortização extraordinária</span><span class="ai-val">'+fmt(a.valor)+'</span><span class="ai-modo '+(a.modo)+'">'+(a.modo==='prazo'?'Reduz prazo':'Reduz parcela')+'</span><button class="btn-sm btn-danger" onclick="removerAmort('+idx+')">&#x2715;</button>';
     container.appendChild(div);
   });
 }
 
-// ── Cálculo da tabela — algoritmo validado numericamente ────────────
-// Modelo correto contratos brasileiros Price/SAC + TR:
-//   1. TR corrige saldo: saldoCorr = saldo*(1+TR)
-//   2. Juros sobre saldo PRÉ-TR: juros = saldo*i
-//   3. PMT com iEfetiva=(1+i)*(1+TR)-1 → quitação exata no prazo
-//   4. Amort.extra modo prazo: mantém PMT, saldo zera antes
-//   5. Amort.extra modo valor: recalcula PMT sobre saldo residual
-// ──────────────────────────────────────────────────────────────────────
-function calcularTabela(principal, prazo, taxaMensal, trMensal, sistema, amorts) {
-  const parcelas = [];
-  let saldo = principal;
-  const i   = taxaMensal;
-  const tr  = trMensal;
-  const iEf = (1+i)*(1+tr) - 1;
+// ── Algoritmo de cálculo ───────────────────────────────────────────────────
+function calcularTabela(principal,prazo,taxaMensal,trBase,sistema,amorts,listaTRVar){
+  var parcelas=[],saldo=principal,i=taxaMensal;
+  var baseIEf=(1+i)*(1+trBase)-1;
+  var pmt=sistema==='price'?calcPMT(principal,baseIEf,prazo):0;
+  var amortFixaSAC=sistema==='sac'?principal/prazo:0;
+  var parcRestSAC=prazo;
+  var amMap={};
+  if(amorts) amorts.forEach(function(a){amMap[a.parcela]=a;});
 
-  let pmt          = sistema==='price' ? calcPMT(principal, iEf, prazo) : 0;
-  let amortFixaSAC = sistema==='sac'   ? principal/prazo : 0;
-  let parcRestSAC  = prazo;
-
-  const amMap = {};
-  (amorts||[]).forEach(a => amMap[a.parcela] = a);
-
-  // Limite 600 para cobrir prazos longos com TR elevada
-  for(let n=1; n<=600; n++){
-    if(saldo <= 0.005) break;
-
-    // 1. TR corrige saldo
-    const trValor   = saldo * tr;
-    const saldoCorr = saldo + trValor;
-
-    // 2. Juros sobre saldo pré-TR
-    const juros = saldo * i;
-
-    // 3. Amortização normal
-    let amort, parcela;
-    if(sistema === 'price'){
-      amort = pmt - juros;
-      if(amort < 0)         amort = 0;
-      if(amort > saldoCorr) amort = saldoCorr; // última parcela quita o restante
-      parcela = juros + amort;
-    } else {
-      amort = (parcRestSAC === 1) ? saldoCorr : amortFixaSAC;
-      if(amort > saldoCorr) amort = saldoCorr;
-      parcela = juros + amort;
-      parcRestSAC = Math.max(1, parcRestSAC - 1);
+  for(var n=1;n<=600;n++){
+    if(saldo<=0.005) break;
+    var tr=getTRLocal(n,trBase,listaTRVar);
+    var trValor=saldo*tr;
+    var saldoCorr=saldo+trValor;
+    var juros=saldo*i;
+    var amort,parcela;
+    if(sistema==='price'){
+      amort=pmt-juros;
+      if(amort<0) amort=0;
+      if(amort>saldoCorr) amort=saldoCorr;
+      parcela=juros+amort;
+    }else{
+      // SAC: amortização fixa, última parcela liquida o saldo
+      amort=(parcRestSAC<=1)?saldoCorr:Math.min(amortFixaSAC,saldoCorr);
+      parcela=juros+amort;
+      parcRestSAC=Math.max(0,parcRestSAC-1);
     }
-
-    let saldoDepois = Math.max(0, saldoCorr - amort);
-    let extraVal = 0, isExtra = false;
-
-    // 4. Amortização extraordinária nessa parcela
+    var saldoDepois=Math.max(0,saldoCorr-amort);
+    var extraVal=0,isExtra=false;
     if(amMap[n]){
-      const ae = amMap[n];
-      isExtra  = true;
-      extraVal = Math.min(ae.valor, saldoDepois);
-      saldoDepois = Math.max(0, saldoDepois - extraVal);
-
-      if(saldoDepois > 0.005){
-        const restante = prazo - n;
-        if(sistema === 'price'){
-          if(ae.modo === 'valor' && restante > 0){
-            pmt = calcPMT(saldoDepois, iEf, restante);
+      var ae=amMap[n];
+      isExtra=true;
+      extraVal=Math.min(ae.valor,saldoDepois);
+      saldoDepois=Math.max(0,saldoDepois-extraVal);
+      if(saldoDepois>0.005){
+        // parcRestSAC já foi decrementado acima; representa o prazo restante após esta parcela
+        var restante=parcRestSAC;
+        if(sistema==='price'){
+          if(ae.modo==='valor'&&restante>0){
+            var trN=getTRLocal(n+1,trBase,listaTRVar);
+            var iEfN=(1+i)*(1+trN)-1;
+            pmt=calcPMT(saldoDepois,iEfN,restante);
           }
-          // modo prazo: mantém PMT — saldo zera antes do prazo naturalmente
-        } else {
-          // SAC: redistribui saldo pelas parcelas restantes (ambos os modos)
-          if(restante > 0){
-            amortFixaSAC = saldoDepois / restante;
-            parcRestSAC  = restante;
+        }else{
+          if(restante>0){
+            if(ae.modo==='prazo'){
+              // Mantém a amortização fixa atual → prazo cai automaticamente
+              // Recalcula quantas parcelas restam para zerar o saldo com amortFixaSAC atual
+              var novosPrazos=Math.ceil(saldoDepois/amortFixaSAC);
+              parcRestSAC=Math.max(1,novosPrazos);
+              // amortFixaSAC permanece igual — prazo é que reduz
+            }else{
+              // modo 'valor': mantém prazo, reduz amort fixa
+              amortFixaSAC=saldoDepois/restante;
+              parcRestSAC=restante;
+            }
           }
         }
       }
     }
-
-    parcelas.push({
-      n,
-      saldoAntes:    saldo,
-      trValor,
-      juros,
-      amort,
-      extraVal,
-      parcela,
-      saldoRestante: saldoDepois,
-      isExtra
-    });
-
-    saldo = saldoDepois;
-    if(saldo < 0.005) break;
+    parcelas.push({n:n,saldoAntes:saldo,trValor:trValor,juros:juros,amort:amort,extraVal:extraVal,parcela:parcela,saldoRestante:saldoDepois,isExtra:isExtra});
+    saldo=saldoDepois;
+    if(saldo<0.005) break;
   }
   return parcelas;
 }
 
-// ── Calcular (botão) ──────────────────────────
-function calcular(manterAmorts) {
-  const principal=parseFloat(document.getElementById('principal').value);
-  const prazo    =parseInt(document.getElementById('prazo').value);
-  const taxa     =parseFloat(document.getElementById('taxa').value)/100;
-  const tr       =parseFloat(document.getElementById('tr').value)/100;
-  const sistema  =document.getElementById('sistema').value;
-  if(!principal||!prazo||!taxa) return;
-  dadosBase={principal,prazo,taxa,tr,sistema};
-  if(!manterAmorts) {
-    listaAmorts=[];
+// ── CEA via Newton-Raphson ──────────────────────────────────────────────────
+function calcCEA(principal,parcelas,totalExtra){
+  var fluxo=[principal];
+  parcelas.forEach(function(p){fluxo.push(-(p.parcela+p.extraVal));});
+  var r=0.01;
+  for(var it=0;it<100;it++){
+    var f=0,df=0;
+    for(var t=0;t<fluxo.length;t++){
+      var fator=Math.pow(1+r,t);
+      f+=fluxo[t]/fator;
+      df-=t*fluxo[t]/((1+r)*fator);
+    }
+    if(Math.abs(df)<1e-12) break;
+    var r2=r-f/df;
+    if(Math.abs(r2-r)<1e-10){r=r2;break;}
+    r=r2;
+    if(r<=-0.9999){r=0.01;break;}
   }
-  // Sempre renderiza a lista (seja ela vazia ou restaurada do localStorage)
+  return{tirMensal:r,tirAnual:Math.pow(1+r,12)-1};
+}
+
+// ── Calcular (botão) ────────────────────────────────────────────────────────
+function calcular(manterAmorts){
+  var principal=parseFloat(document.getElementById('principal').value);
+  var prazo=parseInt(document.getElementById('prazo').value);
+  var taxa=parseFloat(document.getElementById('taxa').value)/100;
+  var tr=parseFloat(document.getElementById('tr').value)/100;
+  var sistema=document.getElementById('sistema').value;
+  var dataInicio=document.getElementById('dataInicio').value;
+  var intervalo=parseInt(document.getElementById('intervaloMin').value)||24;
+  if(!principal||!prazo||!taxa) return;
+  dadosBase={principal:principal,prazo:prazo,taxa:taxa,tr:tr,sistema:sistema,dataInicio:dataInicio,intervalo:intervalo};
+  if(!manterAmorts) listaAmorts=[];
   renderizarLista();
   salvarEstado();
   recalcularComAmorts();
 }
 
-// ── Recalcular com amortizações ───────────────
-function recalcularComAmorts() {
-  if(!dadosBase){ calcular(); return; }
-  const {principal,prazo,taxa,tr,sistema}=dadosBase;
-  ultimaTabela=calcularTabela(principal,prazo,taxa,tr,sistema,listaAmorts);
+// ── Recalcular ──────────────────────────────────────────────────────────────
+function recalcularComAmorts(){
+  if(!dadosBase){calcular();return;}
+  var p=dadosBase;
+  ultimaTabela=calcularTabela(p.principal,p.prazo,p.taxa,p.tr,p.sistema,listaAmorts,listaTR);
 
   if(listaAmorts.length>0){
-    const sem      = calcularTabela(principal,prazo,taxa,tr,sistema,[]);
-    const totalSem = sem.reduce((a,p)=>a+p.parcela,0);
-    const totalCom = ultimaTabela.reduce((a,p)=>a+p.parcela,0);
-    const totalEx  = listaAmorts.reduce((a,x)=>a+x.valor,0);
-    const prazoSem = sem.length, prazoCom=ultimaTabela.length;
-    const reducao  = prazoSem-prazoCom;
-
-    // Economia real = tudo que seria pago sem amort  vs  tudo que será pago com amort (parcelas + extra)
-    // Modo prazo:  prazo cai, parcela fica igual  → economia = totalSem - (totalCom + totalEx)
-    // Modo valor:  prazo igual, parcela cai       → economia = totalSem - (totalCom + totalEx)
-    // A fórmula é a mesma — o que muda é como ela se manifesta (menos meses vs menos por mês)
-    const economia = totalSem - (totalCom + totalEx);
-
-    // Detecta modo predominante para personalizar a mensagem
-    const temPrazo = listaAmorts.some(a=>a.modo==='prazo');
-    const temValor = listaAmorts.some(a=>a.modo==='valor');
-
-    // Para modo valor, calcula a redução da parcela a partir da 1ª amort
-    let msgExtra = '';
-    if(temValor && !temPrazo){
-      const primeiraAmort = listaAmorts.find(a=>a.modo==='valor');
-      if(primeiraAmort){
-        const idxAmort = primeiraAmort.parcela;
-        const parcelaSem = sem[idxAmort]  ? sem[idxAmort].parcela  : 0;
-        const parcelaCom = ultimaTabela[idxAmort] ? ultimaTabela[idxAmort].parcela : 0;
-        const redParcela = parcelaSem - parcelaCom;
-        if(redParcela > 0.01){
-          msgExtra = ` Parcela reduzida em <strong style="color:var(--green)">${fmt(redParcela)}/mês</strong> a partir da parcela ${idxAmort+1}ª.`;
-        }
+    var sem=calcularTabela(p.principal,p.prazo,p.taxa,p.tr,p.sistema,[],listaTR);
+    var totalSem=sem.reduce(function(a,x){return a+x.parcela;},0);
+    var totalCom=ultimaTabela.reduce(function(a,x){return a+x.parcela;},0);
+    var totalEx=listaAmorts.reduce(function(a,x){return a+x.valor;},0);
+    var prazoSem=sem.length,prazoCom=ultimaTabela.length;
+    var reducao=prazoSem-prazoCom;
+    var economia=totalSem-(totalCom+totalEx);
+    var temPrazo=listaAmorts.some(function(a){return a.modo==='prazo';});
+    var temValor=listaAmorts.some(function(a){return a.modo==='valor';});
+    var msgExtra='';
+    if(temValor&&!temPrazo){
+      var pa=null;
+      for(var i=0;i<listaAmorts.length;i++){if(listaAmorts[i].modo==='valor'){pa=listaAmorts[i];break;}}
+      if(pa){
+        var idxA=pa.parcela;
+        var pSem=sem[idxA]?sem[idxA].parcela:0;
+        var pCom=ultimaTabela[idxA]?ultimaTabela[idxA].parcela:0;
+        var red=pSem-pCom;
+        if(red>0.01) msgExtra=' Parcela reduzida em <strong style="color:var(--green)">'+fmt(red)+'/mês</strong> a partir da '+(idxA+1)+'ª parcela.';
       }
     }
-
-    const r=document.getElementById('amort-resultado');
+    var r=document.getElementById('amort-resultado');
     r.style.display='block';
-    r.innerHTML=`<strong>${listaAmorts.length} amortização(ões) aplicada(s).</strong>
-      Prazo ${reducao>0
-        ? `reduzido em <strong>${reducao} meses</strong> (de ${prazoSem} para ${prazoCom} meses)`
-        : `mantido em ${prazoSem} meses`}.
-      ${msgExtra}
-      Economia total estimada: <strong style="color:var(--green)">${fmt(Math.max(0,economia))}</strong>.`;
-  } else {
+    r.innerHTML='<strong>'+listaAmorts.length+' amortização(ões) aplicada(s).</strong> Prazo '+(reducao>0?'reduzido em <strong>'+reducao+' meses</strong> (de '+prazoSem+' para '+prazoCom+' meses)':'mantido em '+prazoSem+' meses')+'.'+msgExtra+' Economia total estimada: <strong style="color:var(--green)">'+fmt(Math.max(0,economia))+'</strong>.';
+  }else{
     document.getElementById('amort-resultado').style.display='none';
   }
   renderizarResultados(ultimaTabela);
 }
 
-// ── Renderizar resultados ─────────────────────
-function renderizarResultados(parcelas) {
-  const totalPago =parcelas.reduce((a,p)=>a+p.parcela,0);
-  const totalJuros=parcelas.reduce((a,p)=>a+p.juros,0);
-  const totalTR   =parcelas.reduce((a,p)=>a+p.trValor,0);
-  const qtd=parcelas.length;
+// ── Renderizar ──────────────────────────────────────────────────────────────
+function renderizarResultados(parcelas){
+  var totalPago=parcelas.reduce(function(a,p){return a+p.parcela;},0);
+  var totalJuros=parcelas.reduce(function(a,p){return a+p.juros;},0);
+  var totalTR=parcelas.reduce(function(a,p){return a+p.trValor;},0);
+  var totalExtra=listaAmorts.reduce(function(a,x){return a+x.valor;},0);
+  var qtd=parcelas.length;
+  var cea=calcCEA(dadosBase.principal,parcelas,totalExtra);
 
-  document.getElementById('m-parcela1').textContent=fmt(parcelas[0]?.parcela||0);
-  document.getElementById('m-prazo').textContent   =qtd+' meses';
-  document.getElementById('m-total').textContent   =fmt(totalPago);
-  document.getElementById('m-juros').textContent   =fmt(totalJuros);
-  document.getElementById('m-tr').textContent      =fmt(totalTR);
+  document.getElementById('m-parcela1').textContent=fmt(parcelas[0]?parcelas[0].parcela:0);
+  document.getElementById('m-prazo').textContent=qtd+' meses';
+  document.getElementById('m-total').textContent=fmt(totalPago);
+  document.getElementById('m-juros').textContent=fmt(totalJuros);
+  document.getElementById('m-tr').textContent=fmt(totalTR);
+  document.getElementById('m-cea').textContent=(cea.tirAnual*100).toFixed(2)+'% a.a.';
   document.getElementById('total-parcelas').textContent=qtd+' parcelas';
   document.getElementById('prazo-info').textContent=qtd+' meses';
 
-  // Tabela detalhada
-  const tbody=document.getElementById('tabela-body');
+  var custoTotal=totalPago+totalExtra;
+  var cet=document.getElementById('cet-box');
+  cet.style.display='block';
+  document.getElementById('cet-grid').innerHTML=
+    '<div class="cet-item"><div class="ci-l">Taxa mensal contratada</div><div class="ci-v">'+(dadosBase.taxa*100).toFixed(4)+'% a.m.</div></div>'+
+    '<div class="cet-item"><div class="ci-l">CEA — taxa anual efetiva</div><div class="ci-v">'+(cea.tirAnual*100).toFixed(2)+'% a.a.</div></div>'+
+    '<div class="cet-item"><div class="ci-l">Custo total / principal</div><div class="ci-v">'+((custoTotal/dadosBase.principal-1)*100).toFixed(1)+'%</div></div>'+
+    '<div class="cet-item"><div class="ci-l">Juros / custo total</div><div class="ci-v">'+(totalJuros/custoTotal*100).toFixed(1)+'%</div></div>';
+
+  renderizarTabela(parcelas);
+  renderizarGrafico(parcelas);
+}
+
+function renderizarTabela(parcelas){
+  var tbody=document.getElementById('tabela-body');
   tbody.innerHTML='';
-  parcelas.forEach(p=>{
-    const tr2=document.createElement('tr');
+  var dataInicio=dadosBase?dadosBase.dataInicio:'';
+  parcelas.forEach(function(p){
+    if(filtroAtivo==='amort'&&!p.isExtra) return;
+    if(filtroAtivo==='12'&&p.n%12!==0&&p.n!==1&&!p.isExtra) return;
+    if(filtroAtivo==='60'&&p.n%60!==0&&p.n!==1&&!p.isExtra) return;
+    var tr2=document.createElement('tr');
     if(p.isExtra) tr2.className='amort-row';
-    tr2.innerHTML=`
-      <td>${p.n}${p.isExtra?'<span class="badge">Extra</span>':''}</td>
-      <td>${fmtN(p.saldoAntes)}</td>
-      <td>${fmtN(p.trValor)}</td>
-      <td>${fmtN(p.juros)}</td>
-      <td>${fmtN(p.amort)}</td>
-      <td>${p.extraVal>0?'<strong style="color:#4A90D9">'+fmtN(p.extraVal)+'</strong>':'—'}</td>
-      <td><strong>${fmtN(p.parcela+p.extraVal)}</strong></td>
-      <td>${fmtN(p.saldoRestante)}</td>
-    `;
+    var lbl=dataInicio?labelParcela(p.n,dataInicio):'—';
+    tr2.innerHTML='<td>'+p.n+(p.isExtra?'<span class="badge">Extra</span>':'')+'</td><td class="td-left">'+lbl+'</td><td>'+fmtN(p.saldoAntes)+'</td><td>'+fmtN(p.trValor)+'</td><td>'+fmtN(p.juros)+'</td><td>'+fmtN(p.amort)+'</td><td>'+(p.extraVal>0?'<strong style="color:#4A90D9">'+fmtN(p.extraVal)+'</strong>':'—')+'</td><td><strong>'+fmtN(p.parcela+p.extraVal)+'</strong></td><td>'+fmtN(p.saldoRestante)+'</td>';
     tbody.appendChild(tr2);
   });
+}
 
-  // Gráfico principal
-  const step=Math.max(1,Math.floor(qtd/80));
-  const labels=[],sSaldo=[],sJuros=[],sAmort=[];
-  for(let k=0;k<parcelas.length;k+=step){
+function filtrarTabela(modo,btn){
+  filtroAtivo=modo;
+  document.querySelectorAll('.filter-btn').forEach(function(b){b.classList.remove('active');});
+  btn.classList.add('active');
+  if(ultimaTabela.length>0) renderizarTabela(ultimaTabela);
+}
+
+// ── Gráfico com marcadores verticais ──────────────────────────────────────
+function renderizarGrafico(parcelas){
+  var qtd=parcelas.length;
+  var step=Math.max(1,Math.floor(qtd/80));
+  var labels=[],sSaldo=[],sJuros=[],sAmort=[];
+  for(var k=0;k<parcelas.length;k+=step){
     labels.push(parcelas[k].n);
     sSaldo.push(Math.round(parcelas[k].saldoRestante));
     sJuros.push(Math.round(parcelas[k].juros));
     sAmort.push(Math.round(parcelas[k].amort));
   }
+
   if(graficoInst) graficoInst.destroy();
+  var amortMarkers=listaAmorts.map(function(a){return{parcela:a.parcela,valor:a.valor};});
+  var dataInicio=dadosBase?dadosBase.dataInicio:'';
+
+  // Plugin de linhas verticais para amortizações
+  var amortLinesPlugin={
+    id:'amortLines',
+    afterDraw:function(chart){
+      var markers=chart._amortMarkers||[];
+      if(!markers.length) return;
+      var ctx=chart.ctx;
+      var xAxis=chart.scales['x'],yAxis=chart.scales['y'];
+      if(!xAxis||!yAxis) return;
+      markers.forEach(function(mk){
+        var labelsArr=chart.data.labels;
+        var closestIdx=0,minDiff=Infinity;
+        labelsArr.forEach(function(l,li){var d=Math.abs(Number(l)-mk.parcela);if(d<minDiff){minDiff=d;closestIdx=li;}});
+        var x=xAxis.getPixelForValue(labelsArr[closestIdx]);
+        ctx.save();
+        ctx.strokeStyle='#D4892A';ctx.lineWidth=1.5;ctx.setLineDash([4,3]);
+        ctx.beginPath();ctx.moveTo(x,yAxis.top);ctx.lineTo(x,yAxis.bottom);ctx.stroke();
+        ctx.fillStyle='#D4892A';ctx.setLineDash([]);
+        ctx.beginPath();ctx.moveTo(x,yAxis.top);ctx.lineTo(x-5,yAxis.top+10);ctx.lineTo(x+5,yAxis.top+10);ctx.closePath();ctx.fill();
+        ctx.restore();
+      });
+    }
+  };
+
   graficoInst=new Chart(document.getElementById('grafico'),{
     type:'line',
-    data:{labels,datasets:[
+    plugins:[amortLinesPlugin],
+    data:{labels:labels,datasets:[
       {label:'Saldo devedor',data:sSaldo,borderColor:'#4A90D9',backgroundColor:'rgba(74,144,217,0.12)',borderWidth:2,pointRadius:0,fill:true},
       {label:'Juros',data:sJuros,borderColor:'#E06060',backgroundColor:'transparent',borderWidth:1.5,pointRadius:0,borderDash:[5,4]},
       {label:'Amortização',data:sAmort,borderColor:'#6AAF36',backgroundColor:'transparent',borderWidth:1.5,pointRadius:0,borderDash:[3,4]}
     ]},
     options:{
       responsive:true,maintainAspectRatio:false,
-      plugins:{legend:{display:false},tooltip:{mode:'index',intersect:false,callbacks:{label:c=>c.dataset.label+': R$ '+c.parsed.y.toLocaleString('pt-BR')}}},
+      plugins:{legend:{display:false},tooltip:{mode:'index',intersect:false,callbacks:{label:function(c){return c.dataset.label+': R$ '+c.parsed.y.toLocaleString('pt-BR');}}}},
       scales:{
         x:{ticks:{font:{size:11},color:'#6a6864',maxTicksLimit:12},grid:{color:'rgba(255,255,255,0.05)'}},
-        y:{ticks:{font:{size:11},color:'#6a6864',callback:v=>'R$'+(v>=1000?Math.round(v/1000)+'k':Math.round(v))},grid:{color:'rgba(255,255,255,0.05)'}}
+        y:{ticks:{font:{size:11},color:'#6a6864',callback:function(v){return 'R$'+(v>=1000?Math.round(v/1000)+'k':Math.round(v));}},grid:{color:'rgba(255,255,255,0.05)'}}
       }
     }
   });
+  graficoInst._amortMarkers=amortMarkers;
 }
 
-// ── Relatórios ────────────────────────────────
-function abrirRelatorio(aba) {
-  if(!dadosBase||ultimaTabela.length===0){ alert('Calcule o empréstimo primeiro.'); return; }
+// ── Consulta de saldo ──────────────────────────────────────────────────────
+function consultarSaldo(){
+  if(!dadosBase||ultimaTabela.length===0){alert('Calcule o empréstimo primeiro.');return;}
+  var texto=document.getElementById('consulta-parcela').value.trim();
+  if(!texto) return;
+  var n=resolverParcela(texto);
+  if(!n) return;
+  var p=null;
+  for(var i=0;i<ultimaTabela.length;i++){if(ultimaTabela[i].n===n){p=ultimaTabela[i];break;}}
+  var el=document.getElementById('consulta-resultado');
+  el.style.display='block';
+  if(!p){
+    el.innerHTML=n>ultimaTabela.length?'<strong style="color:var(--green)">&#x2705; Contrato já quitado na parcela '+ultimaTabela.length+'.</strong>':'Parcela '+n+' não encontrada.';
+    return;
+  }
+  var lbl=dadosBase.dataInicio?' ('+labelParcela(n,dadosBase.dataInicio)+')':'';
+  el.innerHTML='<strong>Parcela '+n+'&ordf;'+lbl+'</strong>: Saldo devedor = <strong style="color:var(--blue)">'+fmt(p.saldoRestante)+'</strong> &nbsp;|&nbsp; Parcela = <strong>'+fmt(p.parcela)+'</strong> &nbsp;|&nbsp; Juros = <strong>'+fmt(p.juros)+'</strong> &nbsp;|&nbsp; Amort. = <strong>'+fmt(p.amort)+'</strong>'+(p.isExtra?' &nbsp;|&nbsp; Amort. extra = <strong style="color:#4A90D9">'+fmt(p.extraVal)+'</strong>':'');
+}
+
+// ── Exportar CSV ────────────────────────────────────────────────────────────
+function exportarCSV(){
+  if(ultimaTabela.length===0){alert('Calcule o empréstimo primeiro.');return;}
+  var dataInicio=dadosBase?dadosBase.dataInicio:'';
+  var linhas=[['Nº','Competência','Saldo Anterior','TR (R$)','Juros','Amort Normal','Amort Extra','Total Pago','Saldo Restante']];
+  ultimaTabela.forEach(function(p){
+    linhas.push([p.n,dataInicio?labelParcela(p.n,dataInicio):'',p.saldoAntes.toFixed(2).replace('.',','),p.trValor.toFixed(2).replace('.',','),p.juros.toFixed(2).replace('.',','),p.amort.toFixed(2).replace('.',','),(p.extraVal).toFixed(2).replace('.',','),(p.parcela+p.extraVal).toFixed(2).replace('.',','),p.saldoRestante.toFixed(2).replace('.',',')]);
+  });
+  var csv=linhas.map(function(l){return l.map(function(c){return '"'+c+'"';}).join(';');}).join('\r\n');
+  var blob=new Blob(['﻿'+csv],{type:'text/csv;charset=utf-8;'});
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement('a');
+  a.href=url;a.download='simulador_emprestimo.csv';
+  document.body.appendChild(a);a.click();
+  document.body.removeChild(a);URL.revokeObjectURL(url);
+}
+
+// ── Relatórios ──────────────────────────────────────────────────────────────
+function abrirRelatorio(aba){
+  if(!dadosBase||ultimaTabela.length===0){alert('Calcule o empréstimo primeiro.');return;}
   preencherRelatorios();
   document.getElementById('modal-overlay').classList.add('open');
   trocarAba(aba||'resumo');
 }
-function fecharRelatorio(){ document.getElementById('modal-overlay').classList.remove('open'); }
-function fecharModalFora(e){ if(e.target===document.getElementById('modal-overlay')) fecharRelatorio(); }
-
-function trocarAba(aba) {
-  const abas=['resumo','anual','amortizacoes','comparativo'];
-  document.querySelectorAll('.rtab').forEach((b,i)=>b.classList.toggle('active',abas[i]===aba));
-  document.querySelectorAll('.rpanel').forEach(p=>p.classList.remove('active'));
+function fecharRelatorio(){document.getElementById('modal-overlay').classList.remove('open');}
+function fecharModalFora(e){if(e.target===document.getElementById('modal-overlay')) fecharRelatorio();}
+function trocarAba(aba){
+  var abas=['resumo','anual','amortizacoes','comparativo','cenarios'];
+  document.querySelectorAll('.rtab').forEach(function(b,i){b.classList.toggle('active',abas[i]===aba);});
+  document.querySelectorAll('.rpanel').forEach(function(p){p.classList.remove('active');});
   document.getElementById('panel-'+aba).classList.add('active');
 }
 
-function preencherRelatorios() {
-  const {principal,prazo,taxa,tr,sistema}=dadosBase;
-  const parc=ultimaTabela;
-  const sem =calcularTabela(principal,prazo,taxa,tr,sistema,[]);
+function preencherRelatorios(){
+  var db=dadosBase;
+  var parc=ultimaTabela;
+  var sem=calcularTabela(db.principal,db.prazo,db.taxa,db.tr,db.sistema,[],listaTR);
+  var totalPago=parc.reduce(function(a,p){return a+p.parcela;},0);
+  var totalJuros=parc.reduce(function(a,p){return a+p.juros;},0);
+  var totalTR=parc.reduce(function(a,p){return a+p.trValor;},0);
+  var totalExtra=listaAmorts.reduce(function(a,x){return a+x.valor;},0);
+  var qtd=parc.length;
+  var totalSem=sem.reduce(function(a,p){return a+p.parcela;},0);
+  var totalJSem=sem.reduce(function(a,p){return a+p.juros;},0);
+  var prazoSem=sem.length;
+  var economia=totalSem-(totalPago+totalExtra);
+  var custoTotal=totalPago+totalExtra;
+  var cea=calcCEA(db.principal,parc,totalExtra);
 
-  const totalPago =parc.reduce((a,p)=>a+p.parcela,0);
-  const totalJuros=parc.reduce((a,p)=>a+p.juros,0);
-  const totalTR   =parc.reduce((a,p)=>a+p.trValor,0);
-  const totalExtra=listaAmorts.reduce((a,x)=>a+x.valor,0);
-  const qtd=parc.length;
-  const totalSem =sem.reduce((a,p)=>a+p.parcela,0);
-  const totalJSem=sem.reduce((a,p)=>a+p.juros,0);
-  const totalTRSem=sem.reduce((a,p)=>a+p.trValor,0);
-  const prazoSem =sem.length;
-  const economia =totalSem-(totalPago+totalExtra);
+  document.getElementById('modal-titulo').textContent='Relatório — '+(db.sistema==='price'?'Price':'SAC')+' + TR';
+  document.getElementById('modal-sub').textContent='Principal: '+fmt(db.principal)+' · Prazo original: '+db.prazo+' meses · Juros: '+(db.taxa*100).toFixed(2)+'% a.m. · TR base: '+(db.tr*100).toFixed(2)+'% a.m.';
 
-  document.getElementById('modal-titulo').textContent=`Relatório — ${sistema==='price'?'Price':'SAC'} + TR`;
-  document.getElementById('modal-sub').textContent=
-    `Principal: ${fmt(principal)} · Prazo original: ${prazo} meses · Juros: ${(taxa*100).toFixed(2)}% a.m. · TR: ${(tr*100).toFixed(2)}% a.m.`;
+  document.getElementById('rg-cards').innerHTML=
+    '<div class="rcard"><div class="rl">Principal</div><div class="rv blue">'+fmtK(db.principal)+'</div></div>'+
+    '<div class="rcard"><div class="rl">Prazo efetivo</div><div class="rv">'+qtd+' meses</div></div>'+
+    '<div class="rcard"><div class="rl">1ª parcela</div><div class="rv blue">'+fmt(parc[0]?parc[0].parcela:0)+'</div></div>'+
+    '<div class="rcard"><div class="rl">Total parcelas</div><div class="rv red">'+fmtK(totalPago)+'</div></div>'+
+    '<div class="rcard"><div class="rl">Amort. extraordinárias</div><div class="rv amber">'+fmtK(totalExtra)+'</div></div>'+
+    '<div class="rcard"><div class="rl">Custo total</div><div class="rv red">'+fmtK(custoTotal)+'</div></div>'+
+    '<div class="rcard"><div class="rl">Total juros</div><div class="rv red">'+fmtK(totalJuros)+'</div></div>'+
+    '<div class="rcard"><div class="rl">Total TR</div><div class="rv amber">'+fmtK(totalTR)+'</div></div>'+
+    '<div class="rcard"><div class="rl">Economia vs. sem amort.</div><div class="rv green">'+fmtK(Math.max(0,economia))+'</div></div>';
 
-  // ── RESUMO EXECUTIVO ───────────────────────
-  document.getElementById('rg-cards').innerHTML=`
-    <div class="rcard"><div class="rl">Principal</div><div class="rv blue">${fmtK(principal)}</div></div>
-    <div class="rcard"><div class="rl">Prazo efetivo</div><div class="rv">${qtd} meses</div></div>
-    <div class="rcard"><div class="rl">1ª parcela</div><div class="rv blue">${fmt(parc[0]?.parcela||0)}</div></div>
-    <div class="rcard"><div class="rl">Total parcelas</div><div class="rv red">${fmtK(totalPago)}</div></div>
-    <div class="rcard"><div class="rl">Amort. extraordinárias</div><div class="rv amber">${fmtK(totalExtra)}</div></div>
-    <div class="rcard"><div class="rl">Custo total</div><div class="rv red">${fmtK(totalPago+totalExtra)}</div></div>
-    <div class="rcard"><div class="rl">Total juros</div><div class="rv red">${fmtK(totalJuros)}</div></div>
-    <div class="rcard"><div class="rl">Total TR</div><div class="rv amber">${fmtK(totalTR)}</div></div>
-    <div class="rcard"><div class="rl">Economia vs. sem amort.</div><div class="rv green">${fmtK(Math.max(0,economia))}</div></div>
-  `;
-
-  setTimeout(()=>{
+  setTimeout(function(){
     if(graficoPizza) graficoPizza.destroy();
-    const c=document.getElementById('grafico-pizza');
+    var c=document.getElementById('grafico-pizza');
     if(!c) return;
-    graficoPizza=new Chart(c,{
-      type:'doughnut',
-      data:{
-        labels:['Principal','Juros','TR','Amort. Extra'],
-        datasets:[{data:[principal,totalJuros,totalTR,totalExtra].map(v=>Math.round(v)),backgroundColor:['#4A90D9','#E06060','#D4892A','#6AAF36'],borderWidth:0}]
-      },
-      options:{responsive:true,maintainAspectRatio:false,
-        plugins:{legend:{position:'right',labels:{color:'#a09e98',font:{size:11},boxWidth:12}}},
-        cutout:'60%'
-      }
-    });
+    graficoPizza=new Chart(c,{type:'doughnut',data:{labels:['Principal','Juros','TR','Amort. Extra'],datasets:[{data:[db.principal,totalJuros,totalTR,totalExtra].map(function(v){return Math.round(v);}),backgroundColor:['#4A90D9','#E06060','#D4892A','#6AAF36'],borderWidth:0}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'right',labels:{color:'#a09e98',font:{size:11},boxWidth:12}}},cutout:'60%'}});
   },120);
 
-  const custoTotal=totalPago+totalExtra;
-  document.getElementById('tbl-indicadores').innerHTML=`
-    <thead><tr><th>Indicador</th><th>Valor</th><th>Observação</th></tr></thead>
-    <tbody>
-      <tr><td>Custo efetivo total</td><td>${fmtK(custoTotal)}</td><td>${((custoTotal/principal-1)*100).toFixed(1)}% sobre o principal</td></tr>
-      <tr><td>Participação dos juros</td><td>${fmtK(totalJuros)}</td><td>${(totalJuros/custoTotal*100).toFixed(1)}% do custo total</td></tr>
-      <tr><td>Participação da TR</td><td>${fmtK(totalTR)}</td><td>${(totalTR/custoTotal*100).toFixed(1)}% do custo total</td></tr>
-      <tr><td>Amortizações extraordinárias</td><td>${fmtK(totalExtra)}</td><td>${listaAmorts.length} evento(s)</td></tr>
-      <tr class="hi"><td>Economia obtida</td><td>${fmtK(Math.max(0,economia))}</td><td>${economia>0?((economia/totalSem)*100).toFixed(1)+'% do custo sem amort.':'Sem amortizações extras'}</td></tr>
-    </tbody>
-  `;
+  document.getElementById('tbl-indicadores').innerHTML=
+    '<thead><tr><th>Indicador</th><th>Mensal</th><th>Anual</th><th>Observação</th></tr></thead><tbody>'+
+    '<tr><td>Taxa de juros contratada</td><td>'+(db.taxa*100).toFixed(4)+'%</td><td>'+((Math.pow(1+db.taxa,12)-1)*100).toFixed(2)+'%</td><td>Nominal do contrato</td></tr>'+
+    '<tr><td>TR base estimada</td><td>'+(db.tr*100).toFixed(4)+'%</td><td>'+((Math.pow(1+db.tr,12)-1)*100).toFixed(2)+'%</td><td>Correção monetária</td></tr>'+
+    '<tr class="hi"><td>CEA — Custo Efetivo Anual</td><td>'+(cea.tirMensal*100).toFixed(4)+'%</td><td>'+(cea.tirAnual*100).toFixed(2)+'%</td><td>TIR do fluxo total</td></tr>'+
+    '<tr><td>Custo total / Principal</td><td>—</td><td>—</td><td>'+((custoTotal/db.principal-1)*100).toFixed(1)+'% sobre o principal</td></tr>'+
+    '<tr><td>Economia obtida</td><td>—</td><td>—</td><td>'+(economia>0?(economia/totalSem*100).toFixed(1)+'% do custo sem amort.':'Sem amortizações extras')+'</td></tr>'+
+    '</tbody>';
 
-  // ── EVOLUÇÃO ANUAL ─────────────────────────
-  const porAno={};
-  parc.forEach(p=>{
-    const ano=Math.ceil(p.n/12);
+  // Evolução anual
+  var porAno={};
+  parc.forEach(function(p){
+    var ano=Math.ceil(p.n/12);
     if(!porAno[ano]) porAno[ano]={parc:0,juros:0,amort:0,tr:0,extra:0,saldo:0,meses:0};
-    porAno[ano].parc +=p.parcela;
-    porAno[ano].juros+=p.juros;
-    porAno[ano].amort+=p.amort;
-    porAno[ano].tr   +=p.trValor;
-    porAno[ano].extra+=p.extraVal;
-    porAno[ano].saldo =p.saldoRestante;
-    porAno[ano].meses++;
+    porAno[ano].parc+=p.parcela;porAno[ano].juros+=p.juros;porAno[ano].amort+=p.amort;
+    porAno[ano].tr+=p.trValor;porAno[ano].extra+=p.extraVal;porAno[ano].saldo=p.saldoRestante;porAno[ano].meses++;
   });
-  let htmlA=`<thead><tr><th>Ano</th><th>Meses</th><th>Parcelas pagas</th><th>Juros</th><th>TR</th><th>Amort. normal</th><th>Amort. extra</th><th>Saldo devedor</th></tr></thead><tbody>`;
-  let totP=0,totJ=0,totT=0,totA=0,totE=0;
-  Object.entries(porAno).forEach(([ano,d])=>{
-    totP+=d.parc;totJ+=d.juros;totT+=d.tr;totA+=d.amort;totE+=d.extra;
-    htmlA+=`<tr ${d.extra>0?'class="hi"':''}>
-      <td>${ano}º</td><td>${d.meses}</td><td>${fmtN(d.parc)}</td><td>${fmtN(d.juros)}</td>
-      <td>${fmtN(d.tr)}</td><td>${fmtN(d.amort)}</td>
-      <td>${d.extra>0?'<strong style="color:#4A90D9">'+fmtN(d.extra)+'</strong>':'—'}</td>
-      <td>${fmtN(d.saldo)}</td>
-    </tr>`;
+  var htmlA='<thead><tr><th>Ano</th><th>Meses</th><th>Parcelas pagas</th><th>Juros</th><th>TR</th><th>Amort. normal</th><th>Amort. extra</th><th>Saldo devedor</th></tr></thead><tbody>';
+  var totP=0,totJ=0,totT=0,totA=0,totE=0;
+  Object.keys(porAno).forEach(function(ano){
+    var d=porAno[ano];totP+=d.parc;totJ+=d.juros;totT+=d.tr;totA+=d.amort;totE+=d.extra;
+    htmlA+='<tr '+(d.extra>0?'class="hi"':'')+'><td>'+ano+'&ordm;</td><td>'+d.meses+'</td><td>'+fmtN(d.parc)+'</td><td>'+fmtN(d.juros)+'</td><td>'+fmtN(d.tr)+'</td><td>'+fmtN(d.amort)+'</td><td>'+(d.extra>0?'<strong style="color:#4A90D9">'+fmtN(d.extra)+'</strong>':'—')+'</td><td>'+fmtN(d.saldo)+'</td></tr>';
   });
-  htmlA+=`<tr class="total"><td colspan="2">Total</td><td>${fmtN(totP)}</td><td>${fmtN(totJ)}</td><td>${fmtN(totT)}</td><td>${fmtN(totA)}</td><td>${fmtN(totE)}</td><td>—</td></tr></tbody>`;
+  htmlA+='<tr class="total"><td colspan="2">Total</td><td>'+fmtN(totP)+'</td><td>'+fmtN(totJ)+'</td><td>'+fmtN(totT)+'</td><td>'+fmtN(totA)+'</td><td>'+fmtN(totE)+'</td><td>—</td></tr></tbody>';
   document.getElementById('tbl-anual').innerHTML=htmlA;
 
-  // ── AMORTIZAÇÕES ──────────────────────────
+  // Amortizações
   if(listaAmorts.length===0){
-    document.getElementById('tbl-amortizacoes').innerHTML='<tbody><tr><td colspan="6" style="text-align:center;padding:20px;color:var(--text3)">Nenhuma amortização extraordinária registrada.</td></tr></tbody>';
-  } else {
-    const semPorParcela={};
-    sem.forEach(p=>semPorParcela[p.n]=p);
-    let htmlAm=`<thead><tr><th>Parcela</th><th>Modo</th><th>Valor extra</th><th>Saldo antes</th><th>Saldo após extra</th><th>Redução de prazo</th></tr></thead><tbody>`;
-    listaAmorts.forEach(a=>{
-      const px=parc.find(p=>p.n===a.parcela);
-      const sA=px?fmtN(px.saldoAntes):'—';
-      const sD=px?fmtN(px.saldoRestante):'—';
-      htmlAm+=`<tr class="hi">
-        <td>${a.parcela}ª parcela</td>
-        <td>${a.modo==='prazo'?'Reduz prazo':'Reduz parcela'}</td>
-        <td><strong>${fmt(a.valor)}</strong></td>
-        <td>${sA}</td><td>${sD}</td>
-        <td>${a.modo==='prazo'?`${prazoSem-qtd} meses`:'—'}</td>
-      </tr>`;
+    document.getElementById('tbl-amortizacoes').innerHTML='<tbody><tr><td colspan="7" style="text-align:center;padding:20px;color:var(--text3)">Nenhuma amortização extraordinária registrada.</td></tr></tbody>';
+  }else{
+    var htmlAm='<thead><tr><th>Parcela</th><th>Competência</th><th>Modo</th><th>Valor extra</th><th>Saldo antes</th><th>Saldo após extra</th><th>Redução de prazo</th></tr></thead><tbody>';
+    listaAmorts.forEach(function(a){
+      var px=null;for(var i=0;i<parc.length;i++){if(parc[i].n===a.parcela){px=parc[i];break;}}
+      var sA=px?fmtN(px.saldoAntes):'—';var sD=px?fmtN(px.saldoRestante):'—';
+      var lbl=db.dataInicio?labelParcela(a.parcela,db.dataInicio):'—';
+      htmlAm+='<tr class="hi"><td>'+a.parcela+'&ordf;</td><td>'+lbl+'</td><td>'+(a.modo==='prazo'?'Reduz prazo':'Reduz parcela')+'</td><td><strong>'+fmt(a.valor)+'</strong></td><td>'+sA+'</td><td>'+sD+'</td><td>'+(a.modo==='prazo'?prazoSem-qtd+' meses':'—')+'</td></tr>';
     });
     htmlAm+='</tbody>';
     document.getElementById('tbl-amortizacoes').innerHTML=htmlAm;
   }
 
-  setTimeout(()=>{
+  setTimeout(function(){
     if(graficoComp) graficoComp.destroy();
-    const c2=document.getElementById('grafico-comp');
-    if(!c2) return;
-    const stepC=Math.max(1,Math.floor(Math.max(parc.length,sem.length)/60));
-    const labC=[],sC=[],sSA=[];
-    const maxN=Math.max(parc.length,sem.length);
-    for(let k=0;k<maxN;k+=stepC){
-      labC.push(k+1);
-      sC.push(parc[k]?Math.round(parc[k].saldoRestante):0);
-      sSA.push(sem[k]?Math.round(sem[k].saldoRestante):0);
-    }
-    graficoComp=new Chart(c2,{
-      type:'line',
-      data:{labels:labC,datasets:[
-        {label:'Com amortizações',data:sC,borderColor:'#6AAF36',backgroundColor:'rgba(106,175,54,0.1)',borderWidth:2,pointRadius:0,fill:true},
-        {label:'Sem amortizações',data:sSA,borderColor:'#E06060',backgroundColor:'transparent',borderWidth:1.5,pointRadius:0,borderDash:[5,4]}
-      ]},
-      options:{
-        responsive:true,maintainAspectRatio:false,
-        plugins:{legend:{labels:{color:'#a09e98',font:{size:11}}},tooltip:{mode:'index',intersect:false,callbacks:{label:c=>c.dataset.label+': R$ '+c.parsed.y.toLocaleString('pt-BR')}}},
-        scales:{
-          x:{ticks:{font:{size:11},color:'#6a6864',maxTicksLimit:10},grid:{color:'rgba(255,255,255,0.05)'}},
-          y:{ticks:{font:{size:11},color:'#6a6864',callback:v=>'R$'+(v>=1000?Math.round(v/1000)+'k':v)},grid:{color:'rgba(255,255,255,0.05)'}}
-        }
-      }
-    });
+    var c2=document.getElementById('grafico-comp');if(!c2) return;
+    var stepC=Math.max(1,Math.floor(Math.max(parc.length,sem.length)/60));
+    var labC=[],sC=[],sSA=[];var maxN=Math.max(parc.length,sem.length);
+    for(var k=0;k<maxN;k+=stepC){labC.push(k+1);sC.push(parc[k]?Math.round(parc[k].saldoRestante):0);sSA.push(sem[k]?Math.round(sem[k].saldoRestante):0);}
+    graficoComp=new Chart(c2,{type:'line',data:{labels:labC,datasets:[{label:'Com amortizações',data:sC,borderColor:'#6AAF36',backgroundColor:'rgba(106,175,54,0.1)',borderWidth:2,pointRadius:0,fill:true},{label:'Sem amortizações',data:sSA,borderColor:'#E06060',backgroundColor:'transparent',borderWidth:1.5,pointRadius:0,borderDash:[5,4]}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:'#a09e98',font:{size:11}}},tooltip:{mode:'index',intersect:false,callbacks:{label:function(c){return c.dataset.label+': R$ '+c.parsed.y.toLocaleString('pt-BR');}}}},scales:{x:{ticks:{font:{size:11},color:'#6a6864',maxTicksLimit:10},grid:{color:'rgba(255,255,255,0.05)'}},y:{ticks:{font:{size:11},color:'#6a6864',callback:function(v){return 'R$'+(v>=1000?Math.round(v/1000)+'k':v);}},grid:{color:'rgba(255,255,255,0.05)'}}}}});
   },150);
 
-  // ── COMPARATIVO ───────────────────────────
-  document.getElementById('rg-comp').innerHTML=`
-    <div class="rcard"><div class="rl">Prazo sem amort.</div><div class="rv">${prazoSem} meses</div></div>
-    <div class="rcard"><div class="rl">Prazo com amort.</div><div class="rv green">${qtd} meses</div></div>
-    <div class="rcard"><div class="rl">Redução de prazo</div><div class="rv green">${Math.max(0,prazoSem-qtd)} meses</div></div>
-    <div class="rcard"><div class="rl">Total sem amort.</div><div class="rv red">${fmtK(totalSem)}</div></div>
-    <div class="rcard"><div class="rl">Total com amort.</div><div class="rv amber">${fmtK(totalPago+totalExtra)}</div></div>
-    <div class="rcard"><div class="rl">Economia total</div><div class="rv green">${fmtK(Math.max(0,economia))}</div></div>
-    <div class="rcard"><div class="rl">Juros sem amort.</div><div class="rv red">${fmtK(totalJSem)}</div></div>
-    <div class="rcard"><div class="rl">Juros com amort.</div><div class="rv green">${fmtK(totalJuros)}</div></div>
-    <div class="rcard"><div class="rl">Economia em juros</div><div class="rv green">${fmtK(Math.max(0,totalJSem-totalJuros))}</div></div>
-  `;
+  // Comparativo
+  document.getElementById('rg-comp').innerHTML=
+    '<div class="rcard"><div class="rl">Prazo sem amort.</div><div class="rv">'+prazoSem+' meses</div></div>'+
+    '<div class="rcard"><div class="rl">Prazo com amort.</div><div class="rv green">'+qtd+' meses</div></div>'+
+    '<div class="rcard"><div class="rl">Redução de prazo</div><div class="rv green">'+Math.max(0,prazoSem-qtd)+' meses</div></div>'+
+    '<div class="rcard"><div class="rl">Total sem amort.</div><div class="rv red">'+fmtK(totalSem)+'</div></div>'+
+    '<div class="rcard"><div class="rl">Total com amort.</div><div class="rv amber">'+fmtK(custoTotal)+'</div></div>'+
+    '<div class="rcard"><div class="rl">Economia total</div><div class="rv green">'+fmtK(Math.max(0,economia))+'</div></div>'+
+    '<div class="rcard"><div class="rl">Juros sem amort.</div><div class="rv red">'+fmtK(totalJSem)+'</div></div>'+
+    '<div class="rcard"><div class="rl">Juros com amort.</div><div class="rv green">'+fmtK(totalJuros)+'</div></div>'+
+    '<div class="rcard"><div class="rl">Economia em juros</div><div class="rv green">'+fmtK(Math.max(0,totalJSem-totalJuros))+'</div></div>';
 
-  const anos=Math.max(Math.ceil(prazoSem/12),Math.ceil(qtd/12));
-  let htmlC=`<thead><tr><th>Período</th><th>Saldo sem amort.</th><th>Saldo com amort.</th><th>Diferença</th></tr></thead><tbody>`;
-  for(let ano=1;ano<=anos;ano++){
-    const idx=ano*12-1;
-    const sS=sem[idx]?.saldoRestante??0;
-    const sC2=parc[idx]?.saldoRestante??0;
-    const diff=sS-sC2;
-    htmlC+=`<tr ${diff>1?'class="hi"':''}>
-      <td>${ano}º ano</td><td>${fmtN(sS)}</td><td>${fmtN(sC2)}</td>
-      <td style="color:${diff>1?'#6AAF36':'#E06060'}">${diff>=0?'+':''}${fmtN(diff)}</td>
-    </tr>`;
+  var anos=Math.max(Math.ceil(prazoSem/12),Math.ceil(qtd/12));
+  var htmlC='<thead><tr><th>Período</th><th>Saldo sem amort.</th><th>Saldo com amort.</th><th>Diferença</th></tr></thead><tbody>';
+  for(var ano=1;ano<=anos;ano++){
+    var idx=ano*12-1;
+    var sS=sem[idx]?sem[idx].saldoRestante:0;
+    var sC2=parc[idx]?parc[idx].saldoRestante:0;
+    var diff=sS-sC2;
+    htmlC+='<tr '+(diff>1?'class="hi"':'')+'><td>'+ano+'&ordm; ano</td><td>'+fmtN(sS)+'</td><td>'+fmtN(sC2)+'</td><td style="color:'+(diff>1?'#6AAF36':'#E06060')+'">'+(diff>=0?'+':'')+fmtN(diff)+'</td></tr>';
   }
   htmlC+='</tbody>';
   document.getElementById('tbl-comp').innerHTML=htmlC;
+
+  // Cenários info
+  document.getElementById('cen-a-info').innerHTML='<strong>'+listaAmorts.length+'</strong> amortização(ões) · Prazo efetivo: <strong>'+qtd+' meses</strong> · Custo total: <strong>'+fmtK(custoTotal)+'</strong>';
+  document.getElementById('cen-resultado').style.display='none';
 }
 
-// ── Init — restaura estado salvo ─────────────
-window.addEventListener('DOMContentLoaded', () => {
-  const tinha = carregarEstado();
-  if(tinha) {
-    // Recalcular mantendo amortizações restauradas
-    calcular(true);
-    // Mostrar banner de restauração
-    const banner = document.getElementById('banner-restaurado');
-    if(banner) {
-      banner.style.display='flex';
-      setTimeout(()=>{ banner.style.opacity='0'; setTimeout(()=>{ banner.style.display='none'; }, 400); }, 4000);
+// ── Cenário B ──────────────────────────────────────────────────────────────
+function calcularCenarioB(){
+  if(!dadosBase) return;
+  var db=dadosBase;
+  var valorB=parseFloat(document.getElementById('cen-b-valor').value)||0;
+  var parcelaB=parseInt(document.getElementById('cen-b-parcela').value)||24;
+  var freqB=parseInt(document.getElementById('cen-b-freq').value)||0;
+  var modoB=document.getElementById('cen-b-modo').value;
+  var amortsB=[];
+  if(valorB>0){
+    var p=parcelaB;
+    while(p<=db.prazo){
+      amortsB.push({parcela:p,valor:valorB,modo:modoB});
+      if(freqB<=0) break;
+      p+=freqB;
     }
-  } else {
+  }
+  var tabelaB=calcularTabela(db.principal,db.prazo,db.taxa,db.tr,db.sistema,amortsB,listaTR);
+  var tabelaA=ultimaTabela;
+  var totalExA=listaAmorts.reduce(function(a,x){return a+x.valor;},0);
+  var totalExB=amortsB.reduce(function(a,x){return a+x.valor;},0);
+  var totalA=tabelaA.reduce(function(a,p){return a+p.parcela;},0)+totalExA;
+  var totalB=tabelaB.reduce(function(a,p){return a+p.parcela;},0)+totalExB;
+  var jurosA=tabelaA.reduce(function(a,p){return a+p.juros;},0);
+  var jurosB=tabelaB.reduce(function(a,p){return a+p.juros;},0);
+  var ceaA=calcCEA(db.principal,tabelaA,totalExA);
+  var ceaB=calcCEA(db.principal,tabelaB,totalExB);
+  var difPrazo=tabelaA.length-tabelaB.length;
+  var difCusto=totalA-totalB;
+
+  document.getElementById('rg-cenarios').innerHTML=
+    '<div class="rcard" style="border-color:var(--blue)"><div class="rl" style="color:var(--blue)">🔵 A — prazo</div><div class="rv blue">'+tabelaA.length+' meses</div></div>'+
+    '<div class="rcard" style="border-color:rgba(106,175,54,.4)"><div class="rl" style="color:#6AAF36">🟢 B — prazo</div><div class="rv green">'+tabelaB.length+' meses</div></div>'+
+    '<div class="rcard"><div class="rl">Diferença de prazo</div><div class="rv '+(difPrazo>0?'green':difPrazo<0?'red':'')+'">'+difPrazo+' meses</div></div>'+
+    '<div class="rcard"><div class="rl">🔵 Custo total A</div><div class="rv red">'+fmtK(totalA)+'</div></div>'+
+    '<div class="rcard"><div class="rl">🟢 Custo total B</div><div class="rv '+(totalB<totalA?'green':'red')+'">'+fmtK(totalB)+'</div></div>'+
+    '<div class="rcard"><div class="rl">Diferença de custo</div><div class="rv '+(difCusto>0?'green':'red')+'">'+fmtK(Math.abs(difCusto))+' '+(totalB<totalA?'(B melhor)':'(A melhor)')+'</div></div>'+
+    '<div class="rcard"><div class="rl">🔵 CEA cenário A</div><div class="rv">'+(ceaA.tirAnual*100).toFixed(2)+'% a.a.</div></div>'+
+    '<div class="rcard"><div class="rl">🟢 CEA cenário B</div><div class="rv">'+(ceaB.tirAnual*100).toFixed(2)+'% a.a.</div></div>'+
+    '<div class="rcard"><div class="rl">Economia em juros</div><div class="rv '+(jurosB<jurosA?'green':'red')+'">'+fmtK(Math.abs(jurosA-jurosB))+' '+(jurosB<jurosA?'B paga menos':'A paga menos')+'</div></div>';
+
+  var anosMax=Math.max(Math.ceil(tabelaA.length/12),Math.ceil(tabelaB.length/12));
+  var htmlCen='<thead><tr><th>Ano</th><th>Saldo A</th><th>Saldo B</th><th>Dif. saldo</th><th>Parc. A</th><th>Parc. B</th></tr></thead><tbody>';
+  for(var ano=1;ano<=anosMax;ano++){
+    var idx=ano*12-1;
+    var sA2=tabelaA[idx]?tabelaA[idx].saldoRestante:0;
+    var sB2=tabelaB[idx]?tabelaB[idx].saldoRestante:0;
+    var diff2=sA2-sB2;
+    var pA=tabelaA[idx]?tabelaA[idx].parcela:0;
+    var pB=tabelaB[idx]?tabelaB[idx].parcela:0;
+    htmlCen+='<tr><td>'+ano+'&ordm; ano</td><td>'+fmtN(sA2)+'</td><td style="color:'+(sB2<sA2?'#6AAF36':'#E06060')+'">'+fmtN(sB2)+'</td><td style="color:'+(diff2>0?'#6AAF36':'#E06060')+'">'+(diff2>=0?'+':'')+fmtN(diff2)+'</td><td>'+(pA>0?fmtN(pA):'—')+'</td><td>'+(pB>0?fmtN(pB):'—')+'</td></tr>';
+  }
+  htmlCen+='</tbody>';
+  document.getElementById('tbl-cenarios').innerHTML=htmlCen;
+
+  setTimeout(function(){
+    if(graficoCenarios) graficoCenarios.destroy();
+    var cv=document.getElementById('grafico-cenarios');if(!cv) return;
+    var stepC=Math.max(1,Math.floor(Math.max(tabelaA.length,tabelaB.length)/60));
+    var labC=[],sA3=[],sB3=[];var maxN=Math.max(tabelaA.length,tabelaB.length);
+    for(var k=0;k<maxN;k+=stepC){labC.push(k+1);sA3.push(tabelaA[k]?Math.round(tabelaA[k].saldoRestante):0);sB3.push(tabelaB[k]?Math.round(tabelaB[k].saldoRestante):0);}
+    graficoCenarios=new Chart(cv,{type:'line',data:{labels:labC,datasets:[{label:'Cenário A',data:sA3,borderColor:'#4A90D9',backgroundColor:'rgba(74,144,217,0.1)',borderWidth:2,pointRadius:0,fill:true},{label:'Cenário B',data:sB3,borderColor:'#6AAF36',backgroundColor:'rgba(106,175,54,0.1)',borderWidth:2,pointRadius:0,fill:true}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:'#a09e98',font:{size:11}}},tooltip:{mode:'index',intersect:false,callbacks:{label:function(c){return c.dataset.label+': R$ '+c.parsed.y.toLocaleString('pt-BR');}}}},scales:{x:{ticks:{font:{size:11},color:'#6a6864',maxTicksLimit:10},grid:{color:'rgba(255,255,255,0.05)'}},y:{ticks:{font:{size:11},color:'#6a6864',callback:function(v){return 'R$'+(v>=1000?Math.round(v/1000)+'k':v);}},grid:{color:'rgba(255,255,255,0.05)'}}}}});
+  },100);
+
+  document.getElementById('cen-resultado').style.display='block';
+}
+
+// ── Init ────────────────────────────────────────────────────────────────────
+window.addEventListener('DOMContentLoaded',function(){
+  var hoje=new Date();
+  var anoMes=hoje.getFullYear()+'-'+String(hoje.getMonth()+1).padStart(2,'0');
+  document.getElementById('dataInicio').value=anoMes;
+  renderizarTR();
+  var tinha=carregarEstado();
+  if(tinha){
+    renderizarTR();
+    calcular(true);
+    var banner=document.getElementById('banner-restaurado');
+    if(banner){
+      banner.style.display='flex';
+      setTimeout(function(){banner.style.opacity='0';setTimeout(function(){banner.style.display='none';},400);},4000);
+    }
+  }else{
     calcular();
   }
 });
